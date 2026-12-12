@@ -2,7 +2,8 @@ List of changes between releases of Extension:Moderation.
 
 == master branch (1.9.x versions) ==
 
-No changes since Moderation 1.9.8.
+Features:
+* Support MediaWiki 1.47.
 
 == Moderation 1.9.8 ==
 

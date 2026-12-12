@@ -70,7 +70,8 @@
 		mw.hook( 'mobileFrontend.editorOpened' ).add( function () {
 			var summary = ret.query.moderationpreload.comment;
 			summary = summary.replace( /\s*\/\*.*\*\/\s*/g, '' );
-			$( '.summary' ).val( summary );
+
+			$( '.summary, .summary-input textarea' ).val( summary );
 		} );
 	} );
 
