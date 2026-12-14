@@ -45,7 +45,7 @@
 	"moderation-edit-conflict": "Ütközés a módosítás során (kézzel kell beépíteni).",
 	"moderation-editing-your-version": "A szócikk általad módosított változatát szerkeszted, amely jelenleg moderálásra vár.<br>Amint valamelyik moderátor elfogadta, mindenki más is látni fogja.",
 	"moderation-edit-not-found": "Nem találok módosítást. Talán már elfogadásra került.",
-	"moderation-edit-queued": "Siker: a változtatásod moderálás alatt van.<br>Folytathatod a szerkesztést: <a href='$1'>a te verziódon</a>.",
+	"moderation-edit-queued": "<p>Siker: a változtatásod moderálás alatt van.</p><p>Folytathatod a szerkesztést: [$1 a te verziódon].</p>",
 	"moderation-editchange": "szerkesztés",
 	"moderation-editchange-not-edit": "Ez nem szerkesztés. Csak a szerkesztések módosíthatók.",
 	"moderation-editchange-ok": "A függőben lévő revízió megváltozott.",
