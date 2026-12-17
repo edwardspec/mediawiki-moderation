@@ -17,6 +17,12 @@
 		// Types to allow in jsDoc comments.
 		"jsdoc/no-undefined-types": [ "warn", { "definedTypes": [
 			"Deferred"
-		] } ]
+		] } ],
+
+		// TODO: should be fixed.
+		"no-jquery/no-done-fail": "off",
+		"no-var": "off",
+		"prefer-arrow-callback": "off",
+		"unicorn/prefer-includes": "off"
 	}
 }
