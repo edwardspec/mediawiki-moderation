@@ -1,11 +1,11 @@
-This is the Selenium testsuite of Extension:Moderation.
+Selenium testsuite is not available at the moment. See below for the manual tests that replace it.
 
 == Purpose ==
 
-This testsuite ensures that Moderation works with JavaScript-based editors
+These tests ensure that Moderation works with JavaScript-based editors
 of Extension:VisualEditor and Extension:MobileFrontend.
 
-This is ONLY for tests which require executing JavaScript in the browser.
+This list has ONLY tests that require executing JavaScript in the browser.
 Everything else should be in the PHPUnit testsuite (see README.testsuite).
 
 == Needed tests ==
@@ -19,34 +19,16 @@ freaking out "Unknown error: moderation-edit-queued").
 
 3) preload: when you open an editor of VisualEditor/MobileFrontend while your
 previous edit on this page is still awaiting moderation, the text of your
-version should be substituted into the edit form.
+version and its previous edit summary should be substituted into the edit form.
 
-== How to run ==
+These tests should be performed as:
+1) anonymous user
+2) registered non-automoderated user
 
-To run this testsuite, you need the following:
+Two different types of edits should be tested:
+1) editing an existing page
+2) creating a new page.
 
-* Selenium: http://www.seleniumhq.org/download/
-* chromedriver: https://sites.google.com/a/chromium.org/chromedriver/downloads
-* geckodriver: https://github.com/mozilla/geckodriver/releases
-* Node.js: https://nodejs.org/en/download/
-
-On most Linux distributions, these are available as packages.
-
-Before you start the testsuite, run Selenium server in background:
-	java -jar /usr/local/selenium-server-standalone-3.4.0.jar
-(change path and version in this command)
-
-To install the testsuite (only needed once):
-	1) enter [tests/selenium] directory under [extensions/Moderation].
-	2) run the following:
-		npm install
-
-To run the tests:
-	1) enter [tests/selenium] directory under [extensions/Moderation].
-	2) run the following:
-		./node_modules/.bin/wdio --baseUrl 'http://hostname.of.your.wiki'
-
-== Customizing ==
-
-See http://webdriver.io/guide/testrunner/configurationfile.html
-Configuration file is [extensions/Moderation/tests/selenium/wdio.conf.js]
+When editing the existing page, the following situations should be checked:
+1) editing only one of the sections of the page,
+2) editing the entire page. (not applicable to MobileFrontend, because MobileFrontend always edits only 1 section)
