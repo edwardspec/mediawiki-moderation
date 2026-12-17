@@ -45,7 +45,13 @@
 				We can do this later in notifyQueued().
 			*/
 			content: "<div id='moderation-ajaxhook'></div>",
-			categorieshtml: "<div id='catlinks'></div>"
+			categorieshtml: "<div id='catlinks'></div>",
+
+			/* VisualEditor passes this to the "wikipage.tableOfContents" hook,
+				whose handlers (e.g. in Vector 2022) expect an array.
+				notifyQueued() later fires this hook again with the sections of the queued edit.
+			*/
+			sections: []
 		};
 
 		/*

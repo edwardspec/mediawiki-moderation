@@ -121,6 +121,7 @@
 						);
 
 						$( '#catlinks' ).html( parsed.categorieshtml );
+						mw.hook( 'wikipage.tableOfContents' ).fire( parsed.sections );
 					}
 				} );
 			}

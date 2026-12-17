@@ -113,7 +113,8 @@ class ApiQueryModerationPreloadTest extends ApiTestCase {
 				$expectedResult['parsed'] = [
 					'categorieshtml' => '<div id="catlinks" class="catlinks catlinks-allhidden" ' .
 						$mwInterfaceParameter . '></div>',
-					'displaytitle' => $title->getFullText()
+					'displaytitle' => $title->getFullText(),
+					'sections' => []
 				];
 			}
 

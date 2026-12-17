@@ -83,16 +83,16 @@ class ApiQueryModerationPreload extends ApiQueryBase {
 	 * Parse $wikitext and return the results.
 	 * @param Title $title
 	 * @param string $wikitext
-	 * @return array with keys 'text', 'categorieshtml', 'displaytitle'
+	 * @return array with keys 'text', 'categorieshtml', 'displaytitle', 'sections'
 	 *
-	 * @phan-return array{text:string,categorieshtml:string,displaytitle:string}
+	 * @phan-return array{text:string,categorieshtml:string,displaytitle:string,sections:array}
 	 */
 	protected function parse( Title $title, $wikitext ) {
 		$apiParams = [
 			'action' => 'parse',
 			'text' => $wikitext,
 			'title' => $title->getFullText(),
-			'prop' => 'text|categorieshtml|displaytitle',
+			'prop' => 'text|categorieshtml|displaytitle|sections',
 			'disablepp' => ''
 		];
 
@@ -113,6 +113,9 @@ class ApiQueryModerationPreload extends ApiQueryBase {
 		$parsed['text'] = $ret['parse']['text'];
 		$parsed['categorieshtml'] = $ret['parse']['categorieshtml'];
 		$parsed['displaytitle'] = $ret['parse']['displaytitle'];
+
+		// Same as ApiVisualEditorEdit: an empty list of sections means "no table of contents"
+		$parsed['sections'] = !empty( $ret['parse']['showtoc'] ) ? $ret['parse']['sections'] : [];
 
 		return $parsed;
 	}
