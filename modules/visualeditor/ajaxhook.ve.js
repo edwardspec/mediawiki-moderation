@@ -9,12 +9,20 @@
 	/**
 	 * Make an API response for action=visualeditoredit
 	 *
+	 * @param {Object} query API request that was answered with "moderation-edit-queued"
 	 * @return {Object}
 	 */
-	mw.moderation.ajaxhook.visualeditoredit = function () {
+	mw.moderation.ajaxhook.visualeditoredit = function ( query ) {
 		var ret = {};
 		ret.visualeditoredit = {
 			result: 'success', /* Lowercase */
+
+			/* VisualEditor requests nocontent when it can't update the page in place
+				(page creation, restoration, editor opened from a non-view page).
+				Echoing it makes VisualEditor reload the page, so that
+				[ext.moderation.notify.js] shows the notification on load.
+			*/
+			nocontent: !!query.nocontent,
 
 			/* newrevid is "undefined" on purpose:
 				in this case, ve.init.mw.DesktopArticleTarget.js doesn't do much,

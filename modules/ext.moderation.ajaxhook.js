@@ -131,7 +131,7 @@
 				/* Nothing to overwrite */
 			}
 
-			return func(); /* Fake a successful API response */
+			return func( query ); /* Fake a successful API response */
 		}
 
 		return false; /* Nothing to overwrite */
