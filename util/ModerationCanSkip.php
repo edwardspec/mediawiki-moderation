@@ -2,7 +2,7 @@
 
 /*
 	Extension:Moderation - MediaWiki extension.
-	Copyright (C) 2014-2021 Edward Chernenko.
+	Copyright (C) 2014-2026 Edward Chernenko.
 
 	This program is free software; you can redistribute it and/or modify
 	it under the terms of the GNU General Public License as published by
@@ -90,7 +90,10 @@ class ModerationCanSkip {
 	 * @return bool
 	 */
 	protected function canSkip( User $user, $permission, array $affectedNamespaces ) {
-		if ( !$this->options->get( 'ModerationEnable' ) || $this->approveHook->isApprovingNow() ) {
+		if ( !$this->options->get( 'ModerationEnable' ) ||
+			$this->approveHook->isApprovingNow() ||
+			defined( 'MW_UPDATER' )
+		) {
 			return true; /* Moderation is disabled */
 		}
 

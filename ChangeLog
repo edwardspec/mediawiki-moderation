@@ -5,6 +5,10 @@ List of changes between releases of Extension:Moderation.
 Features:
 * Support MediaWiki 1.47.
 
+Compatibility:
+* Fixed errors when installing Semantic MediaWiki. If another extension (such as SMW) edits a page
+during update.php, Moderation will no longer intercept these internal edits.
+
 == Moderation 1.9.8 ==
 
 Features:
