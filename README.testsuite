@@ -16,15 +16,13 @@ and parts of MediaWiki API not related to Moderation.
 
 == Invocation ==
 
-WARNING: THIS TEST DOESN'T PRESERVE EXISTING DATABASE. EVERYTHING IS DELETED.
-
 1) Install PHPunit.
 
 2) Go into the MediaWiki directory.
 
 3) Run the following command:
 
-tests/phpunit/phpunit.php extensions/Moderation
+composer phpunit extensions/Moderation
 
 == Writing new tests ==
 
