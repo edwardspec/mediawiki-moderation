@@ -40,6 +40,18 @@
 			if ( options.oldId !== undefined && isNaN( options.oldId ) ) {
 				// Imperfect workaround for MediaWiki 1.40+
 				options.oldId = 0;
+
+				/* Local storage of VE restores the text of the new page, but not its edit summary,
+					so preload only the summary. */
+				api.post( {
+					action: 'query',
+					prop: 'moderationpreload',
+					mptitle: pageName,
+					mpmode: 'wikitext'
+				} ).done( function ( data ) {
+					preloadedSummary = data.query.moderationpreload.comment || '';
+				} );
+
 				return useDefault( 'can\'t preload creation of new pages in VE for MW 1.40+, but local storage of VE should handle this' );
 			}
 
@@ -137,16 +149,24 @@
 		is lost when editing a section (in restoreEditSection()).
 	*/
 	mw.hook( 've.saveDialog.stateChanged' ).add( function () {
-		var $input = $( '.ve-ui-mwSaveDialog-summary' ).find( 'textarea' ),
-			oldSummary = $input.val();
-
-		if ( oldSummary.replace( /\s*\/\*.*\*\/\s*/, '' ) === '' ) {
-			// Either this summary is empty, or this is an
-			// automatic edit summary like this: /* SectionName */
-			// We can safely replace it with preloaded summary.
-
-			$input.val( preloadedSummary );
+		var saveDialog = ve.init.target && ve.init.target.saveDialog;
+		if ( !saveDialog ) {
+			return;
 		}
+
+		/* VisualEditor fires this hook before it sets its own summary in a callback of
+			setupDeferred, so we replace the summary in a callback that runs after that one. */
+		saveDialog.setupDeferred.then( function () {
+			var summaryInput = saveDialog.editSummaryInput;
+
+			if ( preloadedSummary && summaryInput.getValue().replace( /\s*\/\*.*\*\/\s*/, '' ) === '' ) {
+				// Either this summary is empty, or this is an
+				// automatic edit summary like this: /* SectionName */
+				// We can safely replace it with preloaded summary.
+
+				summaryInput.setValue( preloadedSummary );
+			}
+		} );
 	} );
 
 }() );
