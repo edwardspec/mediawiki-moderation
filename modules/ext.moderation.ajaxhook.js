@@ -129,6 +129,7 @@
 			var func = mw.moderation.ajaxhook[ query.action ];
 			if ( !func ) {
 				/* Nothing to overwrite */
+				return false;
 			}
 
 			return func(); /* Fake a successful API response */
