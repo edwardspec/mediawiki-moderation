@@ -91,7 +91,7 @@
 		if ( actions[ 0 ] !== 'ALL' ) {
 			$links = $links.filter( function ( idx, linkElem ) {
 				var action = $( linkElem ).attr( 'data-modaction' );
-				return ( actions.indexOf( action ) !== -1 );
+				return actions.includes( action );
 			} );
 		}
 
@@ -294,13 +294,15 @@
 		toggleLinks( $affectedRows, false, getDisabledActions( action ) );
 
 		api.postWithToken( 'csrf', q )
-			.done( function ( ret ) {
-				handleSuccess( $affectedRows, q, ret );
-			} )
-			.fail( function ( code, ret ) {
-				console.log( 'Moderation: ajax error: ', JSON.stringify( ret ) );
-				markError( $affectedRows, ret.error.info, action );
-			} );
+			.then(
+				function ( ret ) {
+					handleSuccess( $affectedRows, q, ret );
+				},
+				function ( code, ret ) {
+					console.log( 'Moderation: ajax error: ', JSON.stringify( ret ) );
+					markError( $affectedRows, ret.error.info, action );
+				}
+			);
 	}
 
 	/* Scan rows on Special:Moderation, install Ajax handlers */

@@ -20,7 +20,7 @@
 			return; // Unrelated API query
 		}
 
-		if ( q.prop.split( '|' ).indexOf( 'revisions' ) === -1 ) {
+		if ( !q.prop.split( '|' ).includes( 'revisions' ) ) {
 			return; // Not a "load latest revision" query
 		}
 

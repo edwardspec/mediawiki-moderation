@@ -52,7 +52,7 @@
 			tag: 'modqueued',
 			autoHide: false,
 			type: 'info'
-		} ).done( function () {
+		} ).then( function () {
 			var $notif = $( '.mw-notification-tag-modqueued' );
 
 			/* Remove on click */

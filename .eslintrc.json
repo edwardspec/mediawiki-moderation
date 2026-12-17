@@ -20,9 +20,7 @@
 		] } ],
 
 		// TODO: should be fixed.
-		"no-jquery/no-done-fail": "off",
 		"no-var": "off",
-		"prefer-arrow-callback": "off",
-		"unicorn/prefer-includes": "off"
+		"prefer-arrow-callback": "off"
 	}
 }

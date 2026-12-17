@@ -100,7 +100,7 @@
 			) );
 		}
 
-		show( $div ).done( function () {
+		show( $div ).then( function () {
 			/* Remove the cookie from [ext.moderation.ajaxhook.js] */
 			mw.cookie.set( 'modqueued', null, { path: '/' } );
 
@@ -112,7 +112,7 @@
 					prop: 'moderationpreload',
 					mptitle: mw.config.get( 'wgPageName' ),
 					mpmode: 'parsed'
-				} ).done( function ( ret ) {
+				} ).then( function ( ret ) {
 					var parsed = ret.query.moderationpreload.parsed;
 					if ( parsed ) {
 						var $div2 = $( '<div>' ).html( parsed.text );
