@@ -1,6 +1,6 @@
 {
 	"name": "Moderation",
-	"version": "1.9.13",
+	"version": "1.9.14",
 	"author": "Edward Chernenko",
 	"url": "https://www.mediawiki.org/wiki/Extension:Moderation",
 	"descriptionmsg": "moderation-desc",
@@ -237,8 +237,7 @@
 				"mobile"
 			],
 			"dependencies": [
-				"mediawiki.api",
-				"mediawiki.Uri"
+				"mediawiki.api"
 			]
 		},
 		"ext.moderation.notify": {
@@ -248,7 +247,6 @@
 				"mediawiki.cookie",
 				"mediawiki.jqueryMsg",
 				"mediawiki.user",
-				"mediawiki.Uri",
 				"mediawiki.util"
 			],
 			"messages": [
@@ -273,8 +271,7 @@
 			"scripts": "ext.moderation.special.ajax.js",
 			"styles": "ext.moderation.special.ajax.css",
 			"dependencies": [
-				"mediawiki.api",
-				"mediawiki.Uri"
+				"mediawiki.api"
 			],
 			"messages": [
 				"moderation-block",

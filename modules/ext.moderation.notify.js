@@ -35,7 +35,7 @@
 	 * @return {string}
 	 */
 	function getEditUrl() {
-		var returnto = new mw.Uri().query.returnto;
+		var returnto = new URL( location.href ).searchParams.get( 'returnto' );
 		if ( returnto ) {
 			/* Custom edit form requested, e.g. Special:FormEdit
 				or ?action=formedit from Extension:PageForms */
@@ -54,7 +54,7 @@
 			// In some situations MobileFrontend redirects the user to /w/index.php without a title,
 			// in which case we must determine the title from the Referrer.
 
-			title = new mw.Uri( document.referrer ).query.title || null;
+			title = new URL( document.referrer ).searchParams.get( 'title' ) || null;
 		}
 
 		return mw.util.getUrl( title, q );

@@ -12,11 +12,16 @@
 
 	// This hook is called by [ext.moderation.ajaxhook.js] (in beforeSend() callback of $.ajax)
 	mw.hook( 'ajaxhook.beforeSend' ).add( ( jqXHR, settings ) => {
-		var requestUri = new mw.Uri( settings.url ),
-			q = requestUri.query;
+		var requestUrl = new URL( settings.url, location.href ),
+			q = requestUrl.searchParams;
 
 		// Is this a "load latest revision" query?
-		if ( q.action !== 'query' || q.format !== 'json' || q.formatversion !== '2' || !q.prop ) {
+		var prop = q.get( 'prop' );
+		if ( !prop ||
+			q.get( 'action' ) !== 'query' ||
+			q.get( 'format' ) !== 'json' ||
+			q.get( 'formatversion' ) !== '2'
+		) {
 			return; // Unrelated API query
 		}
 
@@ -25,17 +30,17 @@
 		}
 
 		// Tell API to look for a pending change (if any)
-		q.prop += '|moderationpreload';
-		q.mptitle = q.titles;
+		q.set( 'prop', prop + '|moderationpreload' );
+		q.set( 'mptitle', q.get( 'titles' ) );
 
+		var section = q.get( 'rvsection' );
 		// eslint-disable-next-line no-jquery/no-is-numeric
-		if ( $.isNumeric( q.rvsection ) ) { // Only one section is needed
-			q.mpsection = q.rvsection;
+		if ( $.isNumeric( section ) ) { // Only one section is needed
+			q.set( 'mpsection', section );
 		}
 
 		// Modify the URL of this Ajax request
-		requestUri.query = q;
-		settings.url = requestUri.toString();
+		settings.url = requestUrl.toString();
 	} );
 
 	// This hook is called by [ext.moderation.ajaxhook.js] (in dataFilter() callback of $.ajax)
