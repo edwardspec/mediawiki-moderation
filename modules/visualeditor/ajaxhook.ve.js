@@ -55,7 +55,7 @@
 			We must detect the appearance of #moderation-ajaxhook,
 			and then call mw.moderation.notifyQueued().
 		*/
-		mw.hook( 'wikipage.content' ).add( function ( $content ) {
+		mw.hook( 'wikipage.content' ).add( ( $content ) => {
 			if ( $content.find( '#moderation-ajaxhook' ).length !== 0 ) {
 				mw.moderation.notifyQueued( {
 					/* Force re-rendering of #mw-content-text */

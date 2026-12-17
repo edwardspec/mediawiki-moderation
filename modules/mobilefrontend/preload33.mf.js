@@ -11,7 +11,7 @@
 	'use strict';
 
 	// This hook is called by [ext.moderation.ajaxhook.js] (in beforeSend() callback of $.ajax)
-	mw.hook( 'ajaxhook.beforeSend' ).add( function ( jqXHR, settings ) {
+	mw.hook( 'ajaxhook.beforeSend' ).add( ( jqXHR, settings ) => {
 		var requestUri = new mw.Uri( settings.url ),
 			q = requestUri.query;
 
@@ -39,7 +39,7 @@
 	} );
 
 	// This hook is called by [ext.moderation.ajaxhook.js] (in dataFilter() callback of $.ajax)
-	mw.hook( 'ajaxhook.rewriteAjaxResponse' ).add( function ( query, ret ) {
+	mw.hook( 'ajaxhook.rewriteAjaxResponse' ).add( ( query, ret ) => {
 		if ( !ret.query || !ret.query.pages || !ret.query.moderationpreload ) {
 			return; // Unrelated API query
 		}
@@ -67,7 +67,7 @@
 		// e.g. "/* Section 1 */ /* Section 3 */ /* Section 6 */ fix typo".
 		// To avoid that, we simply remove /* SectionName */
 		// from the preloaded edit comment.
-		mw.hook( 'mobileFrontend.editorOpened' ).add( function () {
+		mw.hook( 'mobileFrontend.editorOpened' ).add( () => {
 			var summary = ret.query.moderationpreload.comment;
 			summary = summary.replace( /\s*\/\*.*\*\/\s*/g, '' );
 

@@ -20,8 +20,8 @@
 		var $d = $.Deferred(),
 			module = ( isMobile ? 'ext.moderation.mf.notify' : 'ext.moderation.notify.desktop' );
 
-		mw.loader.using( module, function () {
-			mw.moderation.notifyCb( $div, function () {
+		mw.loader.using( module, () => {
+			mw.moderation.notifyCb( $div, () => {
 				$d.resolve();
 			} );
 		} );
@@ -100,7 +100,7 @@
 			) );
 		}
 
-		show( $div ).then( function () {
+		show( $div ).then( () => {
 			/* Remove the cookie from [ext.moderation.ajaxhook.js] */
 			mw.cookie.set( 'modqueued', null, { path: '/' } );
 
@@ -112,7 +112,7 @@
 					prop: 'moderationpreload',
 					mptitle: mw.config.get( 'wgPageName' ),
 					mpmode: 'parsed'
-				} ).then( function ( ret ) {
+				} ).then( ( ret ) => {
 					var parsed = ret.query.moderationpreload.parsed;
 					if ( parsed ) {
 						var $div2 = $( '<div>' ).html( parsed.text );

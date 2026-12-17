@@ -27,7 +27,7 @@
 
 	/* Override notifyOnPageReload() to suppress default notification ("edit saved"),
 		because notifyQueued() already shows "edit queued for moderation" */
-	mw.loader.using( 'mobile.startup', function () {
+	mw.loader.using( 'mobile.startup', () => {
 		var M = require( 'mobile.startup' ),
 			oldReload = M.notifyOnPageReload;
 
@@ -52,7 +52,7 @@
 			tag: 'modqueued',
 			autoHide: false,
 			type: 'info'
-		} ).then( function () {
+		} ).then( () => {
 			var $notif = $( '.mw-notification-tag-modqueued' );
 
 			/* Remove on click */
@@ -84,8 +84,8 @@
 		Note: we can't use window.location.reload() in onhashchange
 		(it was causing flaky SauceLabs results in IE11 and Firefox).
 	*/
-	mw.hook( 'moderation.ajaxhook.edit' ).add( function () {
-		$( window ).one( 'hashchange', function () {
+	mw.hook( 'moderation.ajaxhook.edit' ).add( () => {
+		$( window ).one( 'hashchange', () => {
 			window.location.search = '?modqueued=1';
 		} );
 	} );

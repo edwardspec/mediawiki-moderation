@@ -13,7 +13,7 @@
 	var preloadedSummary = '';
 
 	/* Supply VisualEditor with preloaded pending edit, if there is one */
-	mw.loader.using( 'ext.visualEditor.targetLoader', function () {
+	mw.loader.using( 'ext.visualEditor.targetLoader', () => {
 
 		var api = new mw.Api();
 
@@ -75,7 +75,7 @@
 				mptitle: pageName,
 				mpmode: 'wikitext'
 			};
-			return api.post( qPreload ).then( function ( data ) {
+			return api.post( qPreload ).then( ( data ) => {
 
 				var wikitext = data.query.moderationpreload.wikitext;
 				if ( !wikitext ) {
@@ -108,7 +108,7 @@
 
 				/* When both (2) and (3) are completed, combine their results and return */
 				return $.when( promiseMetadata, promiseParseFragment )
-					.then( function ( metadata, parsefragment ) {
+					.then( ( metadata, parsefragment ) => {
 
 						var ret = metadata[ 0 ];
 						var ret2 = parsefragment[ 0 ];
@@ -136,7 +136,7 @@
 		its contents as initialEditSummary), because initialEditSummary
 		is lost when editing a section (in restoreEditSection()).
 	*/
-	mw.hook( 've.saveDialog.stateChanged' ).add( function () {
+	mw.hook( 've.saveDialog.stateChanged' ).add( () => {
 		var $input = $( '.ve-ui-mwSaveDialog-summary' ).find( 'textarea' ),
 			oldSummary = $input.val();
 

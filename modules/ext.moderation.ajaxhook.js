@@ -60,7 +60,7 @@
 		};
 	};
 
-	mw.loader.using( 'mediawiki.api', function () {
+	mw.loader.using( 'mediawiki.api', () => {
 		mw.moderation.trackAjax( mw.Api );
 	} );
 

@@ -20,7 +20,6 @@
 		] } ],
 
 		// TODO: should be fixed.
-		"no-var": "off",
-		"prefer-arrow-callback": "off"
+		"no-var": "off"
 	}
 }

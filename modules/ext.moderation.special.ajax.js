@@ -17,9 +17,7 @@
 	 * @return {jQuery}
 	 */
 	function getRowsByData( dataKey, dataVal ) {
-		return $allRows.filter( function ( idx, rowElem ) {
-			return $( rowElem ).data( dataKey ) === dataVal;
-		} );
+		return $allRows.filter( ( idx, rowElem ) => $( rowElem ).data( dataKey ) === dataVal );
 	}
 
 	/**
@@ -89,7 +87,7 @@
 		var $links = $rows.find( 'a[data-modaction]' );
 
 		if ( actions[ 0 ] !== 'ALL' ) {
-			$links = $links.filter( function ( idx, linkElem ) {
+			$links = $links.filter( ( idx, linkElem ) => {
 				var action = $( linkElem ).attr( 'data-modaction' );
 				return actions.includes( action );
 			} );
@@ -226,7 +224,7 @@
 				var newAction = ( q.modaction === 'block' ? 'unblock' : 'block' );
 
 				var $links = findLinks( $rows, [ 'block', 'unblock' ] );
-				$links.attr( 'data-modaction', newAction ).each( function ( idx, linkElem ) {
+				$links.attr( 'data-modaction', newAction ).each( ( idx, linkElem ) => {
 					linkElem.href = linkElem.href.replace( q.modaction, newAction );
 				} );
 
@@ -295,10 +293,10 @@
 
 		api.postWithToken( 'csrf', q )
 			.then(
-				function ( ret ) {
+				( ret ) => {
 					handleSuccess( $affectedRows, q, ret );
 				},
-				function ( code, ret ) {
+				( code, ret ) => {
 					console.log( 'Moderation: ajax error: ', JSON.stringify( ret ) );
 					markError( $affectedRows, ret.error.info, action );
 				}
@@ -308,7 +306,7 @@
 	/* Scan rows on Special:Moderation, install Ajax handlers */
 	$allRows.each( prepareRow )
 		.find( 'a[href*="modaction"]' )
-		.each( function ( idx, linkElem ) {
+		.each( ( idx, linkElem ) => {
 			/* Extract modaction from href */
 			$( linkElem ).attr( 'data-modaction',
 				new mw.Uri( linkElem.href ).query.modaction
