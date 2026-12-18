@@ -9,10 +9,12 @@
 	/**
 	 * Make an API response for action=visualeditoredit
 	 *
+	 * @param {Object} query API request, e.g. { action: "edit", "title": "Testpage1", ... }.
+	 * @param {Object} ret API response, e.g. { edit: { result: "success", ... } }.
 	 * @return {Object}
 	 */
-	mw.moderation.ajaxhook.visualeditoredit = function () {
-		var ret = {};
+	mw.moderation.ajaxhook.visualeditoredit = function ( query, ret ) {
+		ret = {};
 		ret.visualeditoredit = {
 			result: 'success', /* Lowercase */
 
@@ -47,6 +49,10 @@
 			content: "<div id='moderation-ajaxhook'></div>",
 			categorieshtml: "<div id='catlinks'></div>"
 		};
+
+		if ( query.nocontent ) {
+			ret.visualeditoredit.nocontent = '1';
+		}
 
 		/*
 			VisualEditor may choose not to reload the page,
