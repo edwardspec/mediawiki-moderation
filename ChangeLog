@@ -8,6 +8,7 @@ Features:
 Compatibility:
 * Fixed errors when installing Semantic MediaWiki. If another extension (such as SMW) edits a page
 during update.php, Moderation will no longer intercept these internal edits.
+* Fixed a JavaScript error when another extension adds a new page-modifying API action.
 
 == Moderation 1.9.8 ==
 
