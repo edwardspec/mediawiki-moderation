@@ -826,7 +826,7 @@ class ModerationActionTest extends ModerationTestCase {
 			$t->setMwConfig( 'ModerationEnableEditChange', true );
 		}
 
-		if ( $this->existing && $this->filename && $this->expectApproved ) {
+		if ( $this->filename && $this->expectApproved ) {
 			/* Wait up to 1 second to avoid archived name collision */
 			$t->sleepUntilNextSecond();
 		}

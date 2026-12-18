@@ -995,7 +995,7 @@ class ModerationTestsuite {
 	 * within the same second, only the first would succeed.
 	 */
 	public function sleepUntilNextSecond() {
-		usleep( 1000 * 1000 - gettimeofday()['usec'] );
+		sleep( 1 );
 	}
 
 	/**
