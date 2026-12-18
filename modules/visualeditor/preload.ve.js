@@ -10,13 +10,29 @@
 ( function () {
 	'use strict';
 
-	var preloadedSummary = '';
+	var api = new mw.Api(),
+		preloadedSummary = '';
+
+	/**
+	 * Make an API query to prop=moderationpreload. Remembers preloadedSummary if successful.
+	 *
+	 * @param {string} pageName
+	 * @return {jQuery.Promise<Object>} Promise that resolves into API response.
+	 */
+	function apiPreload( pageName ) {
+		return api.post( {
+			action: 'query',
+			prop: 'moderationpreload',
+			mptitle: pageName,
+			mpmode: 'wikitext'
+		} ).then( ( data ) => {
+			preloadedSummary = data.query.moderationpreload.comment || '';
+			return data;
+		} );
+	}
 
 	/* Supply VisualEditor with preloaded pending edit, if there is one */
 	mw.loader.using( 'ext.visualEditor.targetLoader', () => {
-
-		var api = new mw.Api();
-
 		var funcName = 'requestParsoidData';
 		var oldFunc = mw.libs.ve.targetLoader[ funcName ];
 
@@ -38,8 +54,10 @@
 			}
 
 			if ( options.oldId !== undefined && isNaN( options.oldId ) ) {
-				// Imperfect workaround for MediaWiki 1.40+
+				// Imperfect workaround: preload only edit summary, not the text.
 				options.oldId = 0;
+				apiPreload( pageName );
+
 				return useDefault( 'can\'t preload creation of new pages in VE for MW 1.40+, but local storage of VE should handle this' );
 			}
 
@@ -69,24 +87,13 @@
 				After that, we insert this parsed HTML into (2),
 				and return it as the result of requestPageData().
 			*/
-			var qPreload = {
-				action: 'query',
-				prop: 'moderationpreload',
-				mptitle: pageName,
-				mpmode: 'wikitext'
-			};
-			return api.post( qPreload ).then( ( data ) => {
-
+			return apiPreload( pageName ).then( ( data ) => {
 				var wikitext = data.query.moderationpreload.wikitext;
 				if ( !wikitext ) {
 					/* Nothing to preload.
 						Call the original requestPageData() from VisualEditor. */
 					return useDefault( 'no pending change found' );
 				}
-
-				/* Preload summary.
-					Used in 've.saveDialog.stateChanged' hook, see below */
-				preloadedSummary = data.query.moderationpreload.comment;
 
 				/* (2) Get metadata */
 				var qMetadata = {
@@ -137,16 +144,10 @@
 		is lost when editing a section (in restoreEditSection()).
 	*/
 	mw.hook( 've.saveDialog.stateChanged' ).add( () => {
-		var $input = $( '.ve-ui-mwSaveDialog-summary' ).find( 'textarea' ),
-			oldSummary = $input.val();
-
-		if ( oldSummary.replace( /\s*\/\*.*\*\/\s*/, '' ) === '' ) {
-			// Either this summary is empty, or this is an
-			// automatic edit summary like this: /* SectionName */
-			// We can safely replace it with preloaded summary.
-
-			$input.val( preloadedSummary );
+		var saveDialog = ve.init.target.saveDialog;
+		if ( saveDialog ) {
+			saveDialog.setEditSummary( preloadedSummary );
+			return;
 		}
 	} );
-
 }() );

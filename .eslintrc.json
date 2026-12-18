@@ -5,6 +5,9 @@
 		"wikimedia/jquery",
 		"wikimedia/mediawiki"
 	],
+	"globals": {
+		"ve": "readonly"
+	},
 	"rules": {
 		// These rules are not applicable,
 		// because some of our scripts MUST interfere with third-party widgets.
