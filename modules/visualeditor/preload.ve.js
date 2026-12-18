@@ -144,10 +144,20 @@
 		is lost when editing a section (in restoreEditSection()).
 	*/
 	mw.hook( 've.saveDialog.stateChanged' ).add( () => {
-		var saveDialog = ve.init.target.saveDialog;
-		if ( saveDialog ) {
-			saveDialog.setEditSummary( preloadedSummary );
+		const saveDialog = ve.init.target.saveDialog;
+		if ( !saveDialog ) {
 			return;
 		}
+
+		saveDialog.setupDeferred.then( () => {
+			const oldSummary = saveDialog.editSummaryInput.getValue();
+			if ( oldSummary.replace( /\s*\/\*.*\*\/\s*/, '' ) === '' ) {
+				// Either this summary is empty, or this is an
+				// automatic edit summary like this: /* SectionName */
+				// We can safely replace it with preloaded summary.
+
+				saveDialog.editSummaryInput.setValue( preloadedSummary );
+			}
+		} );
 	} );
 }() );
