@@ -50,7 +50,7 @@
 		}
 
 		var title = null;
-		if ( mw.config.get( 'wgIsMainPage' ) ) {
+		if ( mw.config.get( 'wgIsMainPage' ) && document.referrer ) {
 			// In some situations MobileFrontend redirects the user to /w/index.php without a title,
 			// in which case we must determine the title from the Referrer.
 
