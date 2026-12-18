@@ -25,7 +25,7 @@
 			return; // Unrelated API query
 		}
 
-		if ( !q.prop.split( '|' ).includes( 'revisions' ) ) {
+		if ( !prop.split( '|' ).includes( 'revisions' ) ) {
 			return; // Not a "load latest revision" query
 		}
 
