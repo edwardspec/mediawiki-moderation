@@ -2,7 +2,7 @@
 
 /*
 	Extension:Moderation - MediaWiki extension.
-	Copyright (C) 2020-2022 Edward Chernenko.
+	Copyright (C) 2020-2026 Edward Chernenko.
 
 	This program is free software; you can redistribute it and/or modify
 	it under the terms of the GNU General Public License as published by
@@ -141,7 +141,6 @@ class ActionFactoryTest extends ModerationUnitTestCase {
 	/**
 	 * Make a clean ActionFactory object with mocked parameters.
 	 * @return ActionFactory
-	 * @suppress PhanTypeMismatchArgument
 	 */
 	private function makeFactory() {
 		return new ActionFactory(

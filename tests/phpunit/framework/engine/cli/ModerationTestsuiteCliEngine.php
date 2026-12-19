@@ -237,7 +237,7 @@ class ModerationTestsuiteCliEngine extends ModerationTestsuiteEngine {
 
 		/* Call any postfactum callbacks that were requested by trackHook() */
 		foreach ( $this->trackedHooks as $hook => $callback ) {
-			foreach ( $result['capturedHooks'][$hook] as $invocation ) {
+			foreach ( ( $result['capturedHooks'][$hook] ?? [] ) as $invocation ) {
 				[ $paramTypes, $paramsJson ] = $invocation;
 				$params = FormatJson::decode( $paramsJson, true );
 

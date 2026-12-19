@@ -410,7 +410,7 @@ class ModerationTestsuite {
 			$keyField = 'user_id';
 		}
 
-		if ( !$dbw->fieldExists( $table, $keyField ) ) {
+		if ( !$dbw->fieldExists( $table, $keyField, __METHOD__ ) ) {
 			return false;
 		}
 
@@ -900,7 +900,7 @@ class ModerationTestsuite {
 		$field = $tablePrefix . '_agent';
 		$joinConds = [];
 
-		if ( !$dbw->fieldExists( $table, $field ) ) {
+		if ( !$dbw->fieldExists( $table, $field, __METHOD__ ) ) {
 			// MediaWiki 1.46+
 			$tables[] = 'cu_useragent';
 			$joinConds['cu_useragent'] = [ 'LEFT JOIN', [ "cuua_id={$field}_id" ] ];

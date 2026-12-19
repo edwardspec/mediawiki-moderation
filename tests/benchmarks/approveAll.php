@@ -2,7 +2,7 @@
 
 /*
 	Extension:Moderation - MediaWiki extension.
-	Copyright (C) 2018-2025 Edward Chernenko.
+	Copyright (C) 2018-2026 Edward Chernenko.
 
 	This program is free software; you can redistribute it and/or modify
 	it under the terms of the GNU General Public License as published by
@@ -92,7 +92,6 @@ class BenchmarkApproveAll extends ModerationBenchmark {
 	 */
 	public function doActualWork( $i ) {
 		// Prevent DeferredUpdates::tryOpportunisticExecute() from running updates immediately
-		// @phan-suppress-next-line PhanUnusedVariable
 		$cleanup = DeferredUpdates::preventOpportunisticUpdates();
 
 		$html = $this->runSpecialModeration( [

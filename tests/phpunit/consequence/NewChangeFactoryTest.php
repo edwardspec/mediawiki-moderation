@@ -2,7 +2,7 @@
 
 /*
 	Extension:Moderation - MediaWiki extension.
-	Copyright (C) 2021 Edward Chernenko.
+	Copyright (C) 2021-2026 Edward Chernenko.
 
 	This program is free software; you can redistribute it and/or modify
 	it under the terms of the GNU General Public License as published by
@@ -49,7 +49,6 @@ class NewChangeFactoryTest extends ModerationUnitTestCase {
 		$contentLanguage = $this->createMock( Language::class );
 
 		$factory = new NewChangeFactory(
-			// @phan-suppress-next-line PhanTypeMismatchArgument
 			$consequenceManager, $preload, $hookRunner, $notifyModerator, $contentLanguage );
 
 		$title = Title::newFromText( 'Category:UTPage-' . rand( 0, 100000 ) );

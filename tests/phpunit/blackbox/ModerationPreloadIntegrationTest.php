@@ -71,7 +71,6 @@ class ModerationPreloadIntegrationTest extends ModerationTestCase {
 		}
 
 		// Note: phan doesn't know that markTestIncomplete() unconditionally throws an exception.
-		// @phan-suppress-next-line PhanTypeMismatchArgumentNullable
 		$t->loginAs( $user );
 		$this->assertSame(
 			$t->lastEdit['Text'],

@@ -676,7 +676,6 @@ class ModerationApproveHookTest extends ModerationUnitTestCase {
 			*/
 
 			// Prevent DeferredUpdates::tryOpportunisticExecute() from running updates immediately.
-			// @phan-suppress-next-line PhanUnusedVariable
 			$cleanup = DeferredUpdates::preventOpportunisticUpdates();
 		}
 
@@ -774,7 +773,6 @@ class ModerationApproveHookTest extends ModerationUnitTestCase {
 				if ( $task ) {
 					$expectedIp = $task['ip'];
 					$expectedRow = [
-						// @phan-suppress-next-line PhanTypeMismatchArgumentNullable - false positive
 						$task['ip'] ? IPUtils::toHex( $task['ip'] ) : null,
 						$task['xff'],
 						$task['ua']
@@ -790,7 +788,7 @@ class ModerationApproveHookTest extends ModerationUnitTestCase {
 					'cule_xff'
 				];
 
-				$legacyIpFieldExists = $this->db->fieldExists( 'cu_changes', 'cuc_ip' );
+				$legacyIpFieldExists = $this->db->fieldExists( 'cu_changes', 'cuc_ip', __METHOD__ );
 				if ( $legacyIpFieldExists ) {
 					// MediaWiki 1.43-1.45
 					$cucFields[] = 'cuc_agent';

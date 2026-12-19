@@ -2,7 +2,7 @@
 
 /*
 	Extension:Moderation - MediaWiki extension.
-	Copyright (C) 2020-2024 Edward Chernenko.
+	Copyright (C) 2020-2026 Edward Chernenko.
 
 	This program is free software; you can redistribute it and/or modify
 	it under the terms of the GNU General Public License as published by
@@ -40,11 +40,13 @@ class ModerationVersionCheckTest extends ModerationUnitTestCase {
 	 * Because a testsuite always runs on a newly created DB, B/C values should not be returned.
 	 *
 	 * @covers MediaWiki\Moderation\ModerationVersionCheck
+	 * @return never
 	 */
 	public function testModernSchema() {
 		$this->markTestSkipped( 'testModernSchema(): not needed: all feature check methods were removed ' .
 			'in Moderation 1.6.0, and there were no DB schema changes since then.' );
 
+		// @phan-suppress-next-line PhanPluginUnreachableCode
 		$loadBalancer = MediaWikiServices::getInstance()->getDBLoadBalancer();
 
 		$versionCheck = new ModerationVersionCheck( new HashBagOStuff(), $loadBalancer );
@@ -58,11 +60,13 @@ class ModerationVersionCheckTest extends ModerationUnitTestCase {
 	 * @param mixed $expectedResult
 	 * @dataProvider dataProviderFeatureChecks
 	 * @covers MediaWiki\Moderation\ModerationVersionCheck
+	 * @return never
 	 */
 	public function testFeatureChecks( $method, $version, $expectedResult ) {
 		$this->markTestSkipped( 'testModernSchema(): not needed: all feature check methods were removed ' .
 			'in Moderation 1.6.0, and there were no DB schema changes since then.' );
 
+		// @phan-suppress-next-line PhanPluginUnreachableCode
 		$this->mockDbUpdatedVersion( $version );
 		$this->assertSame( $expectedResult, ModerationVersionCheck::$method(),
 			"Result of $method() doesn't match expected when DbUpdatedVersion=$version" );

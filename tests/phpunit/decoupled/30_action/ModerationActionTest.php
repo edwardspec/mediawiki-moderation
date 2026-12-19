@@ -1005,7 +1005,7 @@ class ModerationActionTest extends ModerationTestCase {
 				[ $testedMetric => ( $origFile == $downloadedFile ) ]
 			);
 
-			if ( isset( $this->expectedImageWidth ) ) {
+			if ( $this->expectedImageWidth ) {
 				// Determine width/height of image in $req->getContent().
 				[ $width, $height ] = $this->getImageSize( $downloadedFile );
 
