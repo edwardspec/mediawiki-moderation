@@ -47,7 +47,8 @@
 				We can do this later in notifyQueued().
 			*/
 			content: "<div id='moderation-ajaxhook'></div>",
-			categorieshtml: "<div id='catlinks'></div>"
+			categorieshtml: "<div id='catlinks'></div>",
+			sections: []
 		};
 
 		if ( query.nocontent ) {
