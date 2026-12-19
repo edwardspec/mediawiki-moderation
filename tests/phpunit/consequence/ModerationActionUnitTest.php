@@ -2,7 +2,7 @@
 
 /*
 	Extension:Moderation - MediaWiki extension.
-	Copyright (C) 2020-2024 Edward Chernenko.
+	Copyright (C) 2020-2026 Edward Chernenko.
 
 	This program is free software; you can redistribute it and/or modify
 	it under the terms of the GNU General Public License as published by
@@ -74,7 +74,7 @@ class ModerationActionUnitTest extends ModerationUnitTestCase {
 		try {
 			// @phan-suppress-next-line PhanUndeclaredMethod
 			$result = $mock->run();
-		} catch ( ReadOnlyError $_ ) {
+		} catch ( ReadOnlyError ) {
 			$readOnlyErrorThrown = true;
 		}
 

@@ -75,7 +75,7 @@ class ApproveUploadConsequence implements IConsequence {
 			// MediaWiki 1.43-1.45
 			UploadStashFileNotFoundException |
 			// MediaWiki 1.46+
-			\MediaWiki\Upload\Exception\UploadStashFileNotFoundException $_
+			\MediaWiki\Upload\Exception\UploadStashFileNotFoundException
 		) {
 			return Status::newFatal( 'moderation-missing-stashed-image' );
 		}

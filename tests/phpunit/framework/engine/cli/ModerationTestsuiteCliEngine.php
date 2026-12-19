@@ -2,7 +2,7 @@
 
 /*
 	Extension:Moderation - MediaWiki extension.
-	Copyright (C) 2017-2025 Edward Chernenko.
+	Copyright (C) 2017-2026 Edward Chernenko.
 
 	This program is free software; you can redistribute it and/or modify
 	it under the terms of the GNU General Public License as published by
@@ -209,7 +209,7 @@ class ModerationTestsuiteCliEngine extends ModerationTestsuiteEngine {
 		$output = $ret->getStdout();
 		try {
 			$result = unserialize( $output );
-		} catch ( Exception $_ ) {
+		} catch ( Exception ) {
 			$this->getLogger()->error( '[CliEngine] Non-serialized text printed by cliInvoke.php', [
 				'printedOutput' => $output
 			] );

@@ -198,7 +198,7 @@ class ModerationViewableEntry extends ModerationEntry {
 			// MediaWiki 1.43-1.45
 			UploadStashException |
 			// MediaWiki 1.46+
-			\MediaWiki\Upload\Exception\UploadStashFileNotFoundException $_
+			\MediaWiki\Upload\Exception\UploadStashFileNotFoundException
 		) {
 			return false; /* File not found. */
 		}
