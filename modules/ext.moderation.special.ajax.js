@@ -46,7 +46,7 @@
 	function prepareRow( idx, rowElem ) {
 		const $row = $( rowElem ),
 			$difflink = $row.find( 'a' ).first(),
-			modid = new URL( $difflink.attr( 'href' ) ).searchParams.get( 'modid' ),
+			modid = new URL( $difflink.attr( 'href' ), location.href ).searchParams.get( 'modid' ),
 			$userlink = $row.find( '.mw-userlink' ),
 			username = $userlink.text();
 
@@ -311,7 +311,7 @@
 		.each( ( idx, linkElem ) => {
 			/* Extract modaction from href */
 			$( linkElem ).attr( 'data-modaction',
-				new URL( linkElem.href ).searchParams.get( 'modaction' )
+				new URL( linkElem.href, location.href ).searchParams.get( 'modaction' )
 			);
 		} )
 		.on( 'click', runModaction );
