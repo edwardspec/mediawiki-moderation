@@ -12,11 +12,11 @@
 
 	// This hook is called by [ext.moderation.ajaxhook.js] (in beforeSend() callback of $.ajax)
 	mw.hook( 'ajaxhook.beforeSend' ).add( ( jqXHR, settings ) => {
-		var requestUrl = new URL( settings.url, location.href ),
+		const requestUrl = new URL( settings.url, location.href ),
 			q = requestUrl.searchParams;
 
 		// Is this a "load latest revision" query?
-		var prop = q.get( 'prop' );
+		const prop = q.get( 'prop' );
 		if ( !prop ||
 			q.get( 'action' ) !== 'query' ||
 			q.get( 'format' ) !== 'json' ||
@@ -33,7 +33,7 @@
 		q.set( 'prop', prop + '|moderationpreload' );
 		q.set( 'mptitle', q.get( 'titles' ) );
 
-		var section = q.get( 'rvsection' );
+		const section = q.get( 'rvsection' );
 		// eslint-disable-next-line no-jquery/no-is-numeric
 		if ( $.isNumeric( section ) ) { // Only one section is needed
 			q.set( 'mpsection', section );
@@ -73,7 +73,7 @@
 		// To avoid that, we simply remove /* SectionName */
 		// from the preloaded edit comment.
 		mw.hook( 'mobileFrontend.editorOpened' ).add( () => {
-			var summary = ret.query.moderationpreload.comment;
+			let summary = ret.query.moderationpreload.comment;
 			summary = summary.replace( /\s*\/\*.*\*\/\s*/g, '' );
 
 			$( '.summary, .summary-input textarea' ).val( summary );

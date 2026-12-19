@@ -28,10 +28,10 @@
 	/* Override notifyOnPageReload() to suppress default notification ("edit saved"),
 		because notifyQueued() already shows "edit queued for moderation" */
 	mw.loader.using( 'mobile.startup', () => {
-		var M = require( 'mobile.startup' ),
+		const M = require( 'mobile.startup' ),
 			oldReload = M.notifyOnPageReload;
 
-		var newReload = function ( msg, cssClass ) {
+		const newReload = function ( msg, cssClass ) {
 			if ( shouldAllowMessage( msg ) ) {
 				oldReload( msg, cssClass );
 			}
@@ -53,7 +53,7 @@
 			autoHide: false,
 			type: 'info'
 		} ).then( () => {
-			var $notif = $( '.mw-notification-tag-modqueued' );
+			const $notif = $( '.mw-notification-tag-modqueued' );
 
 			/* Remove on click */
 			$notif.on( 'click', function () {
@@ -61,8 +61,8 @@
 			} );
 
 			/* Remove when moving to another page */
-			var onhashchange = function ( $ev ) {
-				var ev = $ev.originalEvent;
+			const onhashchange = function ( $ev ) {
+				const ev = $ev.originalEvent;
 				if ( !ev.oldURL.match( '#/editor/' ) && !ev.newURL.match( /#$/ ) ) {
 					$notif.remove();
 					$( window ).off( 'hashchange', onhashchange );

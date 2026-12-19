@@ -18,6 +18,6 @@
 		"no-console": "off",
 
 		// TODO: should be fixed.
-		"no-var": "off"
+		"no-case-declarations": "off"
 	}
 }

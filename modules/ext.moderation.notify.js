@@ -5,7 +5,7 @@
 ( function () {
 	'use strict';
 
-	var isMobile = ( mw.config.get( 'skin' ) === 'minerva' ),
+	const isMobile = ( mw.config.get( 'skin' ) === 'minerva' ),
 		containerSel = '.postedit-container, .mw-notification-tag-modqueued';
 
 	mw.moderation = mw.moderation || {};
@@ -17,7 +17,7 @@
 	 * @return {jQuery.Promise}
 	 */
 	function show( $div ) {
-		var $d = $.Deferred(),
+		const $d = $.Deferred(),
 			module = ( isMobile ? 'ext.moderation.mf.notify' : 'ext.moderation.notify.desktop' );
 
 		mw.loader.using( module, () => {
@@ -35,21 +35,21 @@
 	 * @return {string}
 	 */
 	function getEditUrl() {
-		var returnto = new URL( location.href ).searchParams.get( 'returnto' );
+		const returnto = new URL( location.href ).searchParams.get( 'returnto' );
 		if ( returnto ) {
 			/* Custom edit form requested, e.g. Special:FormEdit
 				or ?action=formedit from Extension:PageForms */
 			return mw.util.getUrl.apply( null, JSON.parse( returnto ) );
 		}
 
-		var q = {};
+		const q = {};
 		if ( !isMobile && mw.cookie.get( 'VEE', '' ) === 'visualeditor' ) {
 			q.veaction = 'edit';
 		} else {
 			q.action = 'edit';
 		}
 
-		var title = null;
+		let title = null;
 		if ( mw.config.get( 'wgIsMainPage' ) && document.referrer ) {
 			// In some situations MobileFrontend redirects the user to /w/index.php without a title,
 			// in which case we must determine the title from the Referrer.
@@ -78,7 +78,7 @@
 			return;
 		}
 
-		var $div = $( '<div>' ).attr( 'id', 'postedit-modqueued' );
+		const $div = $( '<div>' ).attr( 'id', 'postedit-modqueued' );
 
 		/* "Pending review" icon */
 		$div.append( $( '<div>' )
@@ -106,16 +106,16 @@
 
 			/* If requested, display HTML of this queued edit */
 			if ( options.showParsed ) {
-				var api = new mw.Api();
+				const api = new mw.Api();
 				api.get( {
 					action: 'query',
 					prop: 'moderationpreload',
 					mptitle: mw.config.get( 'wgPageName' ),
 					mpmode: 'parsed'
 				} ).then( ( ret ) => {
-					var parsed = ret.query.moderationpreload.parsed;
+					const parsed = ret.query.moderationpreload.parsed;
 					if ( parsed ) {
-						var $div2 = $( '<div>' ).html( parsed.text );
+						const $div2 = $( '<div>' ).html( parsed.text );
 						mw.hook( 'wikipage.content' ).fire(
 							$( '#mw-content-text' ).empty().append( $div2 )
 						);
@@ -127,7 +127,7 @@
 		} );
 	};
 
-	var justQueued = (
+	const justQueued = (
 		/* 1. From the normal edit form: redirect contains ?modqueued=1 */
 		mw.util.getParamValue( 'modqueued' ) === '1' ||
 		/* 2. From [ext.moderation.ajaxhook.js]: page was edited via API */

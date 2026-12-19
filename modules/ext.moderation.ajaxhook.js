@@ -27,17 +27,15 @@
 	mw.moderation = mw.moderation || {};
 	mw.moderation.ajaxhook = mw.moderation.ajaxhook || {};
 
-	var rewriteAjaxResponse; // Defined below
-
 	/**
 	 * Intercept all API calls made via mw.Api(), rewrite the response if needed.
 	 *
 	 * @param {mw.Api} apiObj
 	 */
 	mw.moderation.trackAjax = function ( apiObj ) {
-		var oldFunc = apiObj.prototype.ajax;
+		const oldFunc = apiObj.prototype.ajax;
 		apiObj.prototype.ajax = function ( parameters, ajaxOptions ) {
-			var lastQuery = parameters;
+			const lastQuery = parameters;
 
 			ajaxOptions.beforeSend = function ( jqXHR, settings ) {
 				mw.hook( 'ajaxhook.beforeSend' ).fire( jqXHR, settings );
@@ -48,7 +46,7 @@
 					return rawData;
 				}
 
-				var newRet = rewriteAjaxResponse( lastQuery, JSON.parse( rawData ) );
+				const newRet = rewriteAjaxResponse( lastQuery, JSON.parse( rawData ) );
 				if ( !newRet ) {
 					return rawData;
 				}
@@ -71,7 +69,7 @@
 	 * @return {Object}
 	 */
 	mw.moderation.ajaxhook.edit = function () {
-		var ret = {},
+		const ret = {},
 			timestamp = '2016-12-08T12:33:23Z'; /* TODO: recalculate */
 
 		ret.edit = {
@@ -100,7 +98,7 @@
 	 * @return {Object|false} New API response (if overwrite is needed) or false
 	 * (if no need to overwrite).
 	 */
-	rewriteAjaxResponse = function ( query, ret ) {
+	function rewriteAjaxResponse( query, ret ) {
 		// Allow the hook to modify the response (used by [preload33.mf.js])
 		mw.hook( 'ajaxhook.rewriteAjaxResponse' ).fire( query, ret );
 		if ( ret.modified ) { // If the hook sets this field, then "ret" is the new response.
@@ -109,7 +107,7 @@
 		}
 
 		/* Check whether we need to overwrite this AJAX response or not */
-		var errorCode;
+		let errorCode;
 		if ( ret.errors ) {
 			errorCode = ret.errors[ 0 ].code;
 		} else {
@@ -126,7 +124,7 @@
 				Error from api.php?action=edit: edit was queued for moderation.
 				We must replace this response with "Edit saved successfully!".
 			*/
-			var func = mw.moderation.ajaxhook[ query.action ];
+			const func = mw.moderation.ajaxhook[ query.action ];
 			if ( !func ) {
 				/* Nothing to overwrite */
 				return false;
@@ -136,6 +134,5 @@
 		}
 
 		return false; /* Nothing to overwrite */
-	};
-
+	}
 }() );

@@ -10,8 +10,8 @@
 ( function () {
 	'use strict';
 
-	var api = new mw.Api(),
-		preloadedSummary = '';
+	const api = new mw.Api();
+	let preloadedSummary = '';
 
 	/**
 	 * Make an API query to prop=moderationpreload. Remembers preloadedSummary if successful.
@@ -33,8 +33,8 @@
 
 	/* Supply VisualEditor with preloaded pending edit, if there is one */
 	mw.loader.using( 'ext.visualEditor.targetLoader', () => {
-		var funcName = 'requestParsoidData';
-		var oldFunc = mw.libs.ve.targetLoader[ funcName ];
+		const funcName = 'requestParsoidData';
+		const oldFunc = mw.libs.ve.targetLoader[ funcName ];
 
 		/* Override requestParsoidData() method */
 		mw.libs.ve.targetLoader[ funcName ] = function ( pageName, options ) {
@@ -44,7 +44,7 @@
 				Example:
 				return useDefault( "no change is awaiting moderation, so nothing to preload!" );
 			*/
-			var self = this,
+			const self = this,
 				params = arguments;
 
 			function useDefault( reason ) {
@@ -88,7 +88,7 @@
 				and return it as the result of requestPageData().
 			*/
 			return apiPreload( pageName ).then( ( data ) => {
-				var wikitext = data.query.moderationpreload.wikitext;
+				const wikitext = data.query.moderationpreload.wikitext;
 				if ( !wikitext ) {
 					/* Nothing to preload.
 						Call the original requestPageData() from VisualEditor. */
@@ -96,33 +96,33 @@
 				}
 
 				/* (2) Get metadata */
-				var qMetadata = {
+				const qMetadata = {
 					action: 'visualeditor',
 					paction: 'metadata', // Ask for everything except parsed HTML
 					page: pageName,
 					uselang: mw.config.get( 'wgUserLanguage' )
 				};
-				var promiseMetadata = api.get( qMetadata ).then();
+				const promiseMetadata = api.get( qMetadata ).then();
 
 				/* (3) Get HTML */
-				var qParseFragment = {
+				const qParseFragment = {
 					action: 'visualeditor',
 					paction: 'parsefragment', // Convert wikitext into HTML
 					page: pageName,
 					wikitext: wikitext // Just preloaded from moderationpreload API
 				};
-				var promiseParseFragment = api.post( qParseFragment ).then();
+				const promiseParseFragment = api.post( qParseFragment ).then();
 
 				/* When both (2) and (3) are completed, combine their results and return */
 				return $.when( promiseMetadata, promiseParseFragment )
 					.then( ( metadata, parsefragment ) => {
 
-						var ret = metadata[ 0 ];
-						var ret2 = parsefragment[ 0 ];
+						const ret = metadata[ 0 ];
+						const ret2 = parsefragment[ 0 ];
 
 						if ( ret.visualeditor && ret2.visualeditor ) {
-							var content = ret2.visualeditor.content;
-							var about = new mw.Title( 'Special:Redirect/revision/' + mw.config.get( 'wgCurRevisionId' ) ).getUrl();
+							const content = ret2.visualeditor.content;
+							const about = new mw.Title( 'Special:Redirect/revision/' + mw.config.get( 'wgCurRevisionId' ) ).getUrl();
 
 							ret.visualeditor.content = '<html about="' + about + '"><body>' + content + '</body></html>';
 						}
