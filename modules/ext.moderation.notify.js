@@ -14,7 +14,7 @@
 	 * Display mobile/desktop version of postedit notification.
 	 *
 	 * @param {jQuery} $div
-	 * @return {Deferred}
+	 * @return {jQuery.Promise}
 	 */
 	function show( $div ) {
 		var $d = $.Deferred(),

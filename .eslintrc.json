@@ -17,11 +17,6 @@
 		// (this information is helpful for users who are trying to determine why).
 		"no-console": "off",
 
-		// Types to allow in jsDoc comments.
-		"jsdoc/no-undefined-types": [ "warn", { "definedTypes": [
-			"Deferred"
-		] } ],
-
 		// TODO: should be fixed.
 		"no-var": "off"
 	}
