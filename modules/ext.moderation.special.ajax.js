@@ -202,7 +202,7 @@
 				markApproved( $rows );
 				break;
 
-			case 'approveall':
+			case 'approveall': {
 				let modid;
 				for ( modid in ret.moderation.failed ) {
 					markError(
@@ -217,9 +217,10 @@
 				}
 
 				break;
+			}
 
 			case 'block':
-			case 'unblock':
+			case 'unblock': {
 				/* Replace 'block' link with 'unblock' link, and vise versa */
 				const newAction = ( q.modaction === 'block' ? 'unblock' : 'block' );
 
@@ -233,6 +234,7 @@
 				// * moderation-unblock
 				$links.text( mw.msg( 'moderation-' + newAction ) );
 				break;
+			}
 
 			default:
 				console.log( 'Post-Ajax handler: not implemented for modaction="' + q.modaction + '"' );

@@ -15,9 +15,6 @@
 
 		// Don't want to disable console.log() with "why not preloaded" results
 		// (this information is helpful for users who are trying to determine why).
-		"no-console": "off",
-
-		// TODO: should be fixed.
-		"no-case-declarations": "off"
+		"no-console": "off"
 	}
 }
