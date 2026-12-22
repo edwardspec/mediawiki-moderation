@@ -94,7 +94,7 @@
 		) );
 
 		/* "To skip moderation in the future, please sign up" */
-		if ( mw.user.getId() === 0 ) {
+		if ( mw.user.isAnon() || mw.user.isTemp() ) {
 			$div.append( $( '<p>' ).append(
 				mw.message( 'moderation-suggest-signup' ).parse()
 			) );

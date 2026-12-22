@@ -4,6 +4,7 @@ List of changes between releases of Extension:Moderation.
 
 Features:
 * Support MediaWiki 1.47.
+* Temporary accounts can now see the message "To skip moderation in the future, please sign up".
 
 Compatibility:
 * Fixed errors when installing Semantic MediaWiki. If another extension (such as SMW) edits a page
