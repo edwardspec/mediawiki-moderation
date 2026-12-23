@@ -2,7 +2,7 @@
 
 /*
 	Extension:Moderation - MediaWiki extension.
-	Copyright (C) 2017-2024 Edward Chernenko.
+	Copyright (C) 2017-2026 Edward Chernenko.
 
 	This program is free software; you can redistribute it and/or modify
 	it under the terms of the GNU General Public License as published by
@@ -24,6 +24,7 @@ namespace MediaWiki\Moderation;
 
 use ApiBase;
 use ApiMain;
+use Status;
 use Wikimedia\ParamValidator\ParamValidator;
 
 class ApiModeration extends ApiBase {
@@ -49,7 +50,7 @@ class ApiModeration extends ApiBase {
 		try {
 			$result = $A->run();
 		} catch ( ModerationError $e ) {
-			$this->dieStatus( $e->status );
+			$this->dieStatus( Status::newFatal( $e->getMessageObject() ) );
 		}
 
 		$this->getResult()->addValue( null, $this->getModuleName(), $result );

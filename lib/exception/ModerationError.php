@@ -2,7 +2,7 @@
 
 /*
 	Extension:Moderation - MediaWiki extension.
-	Copyright (C) 2014-2025 Edward Chernenko.
+	Copyright (C) 2014-2026 Edward Chernenko.
 
 	This program is free software; you can redistribute it and/or modify
 	it under the terms of the GNU General Public License as published by
@@ -23,27 +23,32 @@
 namespace MediaWiki\Moderation;
 
 use ErrorPageError;
-use Message;
-use Status;
+use MediaWiki\MediaWikiServices;
+use RequestContext;
+use StatusValue;
+use Wikimedia\Message\MessageSpecifier;
 use Xml;
 
 class ModerationError extends ErrorPageError {
-
-	/** @var Status Error details */
-	public $status;
+	/**
+	 * @param string|MessageSpecifier $msg Message key (string) for error text, or a MessageSpecifier
+	 */
+	public function __construct( $msg ) {
+		parent::__construct( 'moderation', $msg );
+	}
 
 	/**
-	 * @inheritDoc
+	 * Create a ModerationError from Status object.
+	 *
+	 * @param StatusValue $status
+	 * @return self
 	 */
-	public function __construct( $message ) {
-		if ( $message instanceof Status ) {
-			$this->status = $message;
-			$message = $this->status->getMessage();
-		} else {
-			$this->status = Status::newFatal( $message );
-		}
+	public static function newFromStatus( StatusValue $status ) {
+		$formatter = MediaWikiServices::getInstance()->getFormatterFactory()
+			->getStatusFormatter( RequestContext::getMain() );
+		$message = $formatter->getMessage( $status );
 
-		parent::__construct( 'moderation', $message );
+		return new self( $message );
 	}
 
 	/**
@@ -54,8 +59,7 @@ class ModerationError extends ErrorPageError {
 	public function report( $action = 0 ) {
 		global $wgOut;
 
-		$msg = ( $this->msg instanceof Message ) ?
-			$this->msg : $wgOut->msg( $this->msg );
+		$msg = $this->getMessageObject();
 
 		$wgOut->prepareErrorPage();
 		$wgOut->setPageTitleMsg( $msg );

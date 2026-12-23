@@ -2,7 +2,7 @@
 
 /*
 	Extension:Moderation - MediaWiki extension.
-	Copyright (C) 2020-2024 Edward Chernenko.
+	Copyright (C) 2020-2026 Edward Chernenko.
 
 	This program is free software; you can redistribute it and/or modify
 	it under the terms of the GNU General Public License as published by
@@ -44,12 +44,7 @@ class ModerationErrorTest extends ModerationUnitTestCase {
 		$messageName = 'name-of-some-message';
 
 		$e = new ModerationError( $messageName );
-
 		$this->assertInstanceOf( ErrorPageError::class, $e );
-		$this->assertInstanceOf( Status::class, $e->status, 'ModerationError::$status' );
-		$this->assertFalse( $e->status->isOK(), "Status of ModerationError shouldn't be successful." );
-		$this->assertSame( $messageName, $e->status->getMessage()->getKey(),
-			"Message name of ModerationError::\$status doesn't match expected." );
 
 		// Fields used by ErrorPageError class.
 		$this->assertSame( 'moderation', $e->title, 'ErrorPageError::$title' );
@@ -65,19 +60,20 @@ class ModerationErrorTest extends ModerationUnitTestCase {
 		$status = Status::newGood();
 		$status->fatal( 'name-of-some-message', 'some-parameter', 'another-parameter' );
 
-		$e = new ModerationError( $status );
+		$e = ModerationError::newFromStatus( $status );
 		$this->assertInstanceOf( ErrorPageError::class, $e );
-		$this->assertSame( $status, $e->status, 'ModerationError::$status' );
-		$this->assertEquals( $status->getMessage(), $e->msg, 'ErrorPageError::$msg' );
+		$this->assertSame( 'moderation', $e->title, 'ErrorPageError::$title' );
+		$this->assertSame( '(name-of-some-message: some-parameter, another-parameter)',
+			$e->getMessageObject()->inLanguage( 'qqx' )->plain(),
+			'ErrorPageError::getMessageObject()'
+		);
 	}
 
 	/**
-	 * Test that ModerationError::report() correctly prints Status into the global OutputPage object.
-	 * @param bool $isMadeFromString
-	 * @dataProvider dataProviderReport
+	 * Test that ModerationError::report() correctly prints the error into the global OutputPage object.
 	 * @covers MediaWiki\Moderation\ModerationError
 	 */
-	public function testReport( $isMadeFromString ) {
+	public function testReport() {
 		$title = Title::newFromText( 'UTPage-' . rand( 0, 100000 ) );
 
 		// Mock LinkRendererFactory service to ensure that OutputPage::addReturnTo() added expected link.
@@ -93,13 +89,8 @@ class ModerationErrorTest extends ModerationUnitTestCase {
 		$this->overrideConfigValue( 'LanguageCode', 'qqx' );
 
 		// Create and report() an exception.
-		if ( $isMadeFromString ) {
-			$e = new ModerationError( 'name-of-some-message' );
-			$expectedText = '(name-of-some-message)';
-		} else {
-			$e = new ModerationError( Status::newFatal( 'some-message', 'param1', 'param2' ) );
-			$expectedText = '(some-message: param1, param2)';
-		}
+		$e = new ModerationError( 'name-of-some-message' );
+		$expectedText = '(name-of-some-message)';
 
 		ob_start();
 		$e->report();
@@ -124,16 +115,5 @@ class ModerationErrorTest extends ModerationUnitTestCase {
 		$this->assertNotNull( $returnto, 'HTML element with id="mw-returnto" not found on the page.' );
 		$this->assertSame( '(returnto: {MockedReturnToLink})', $returnto->textContent,
 			'Incorrect "Return to" link.' );
-	}
-
-	/**
-	 * Provide datasets for testReport() runs.
-	 * @return array
-	 */
-	public function dataProviderReport() {
-		return [
-			'from string' => [ true ],
-			'from Status' => [ false ]
-		];
 	}
 }
