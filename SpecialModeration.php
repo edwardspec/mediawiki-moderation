@@ -195,7 +195,7 @@ class SpecialModeration extends QueryPage {
 
 		$this->setHeaders();
 		$this->outputHeader();
-		$this->getOutput()->setPreventClickjacking( true );
+		$this->getOutput()->getMetadata()->setPreventClickjacking( true );
 
 		if ( $this->getRequest()->getVal( 'modaction' ) ) {
 			// Some action was requested.
