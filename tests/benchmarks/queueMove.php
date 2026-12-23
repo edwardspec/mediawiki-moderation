@@ -20,7 +20,7 @@
  * Benchmark: how fast are moves queued for moderation?
  *
  * Usage:
- *	php maintenance/run.php `pwd`/extensions/Moderation/tests/benchmarks/queueMove.php
+ *	php maintenance/run.php ./extensions/Moderation/tests/benchmarks/queueMove.php
  */
 
 namespace MediaWiki\Moderation\Tests;

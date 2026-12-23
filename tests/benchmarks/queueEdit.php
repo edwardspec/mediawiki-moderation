@@ -20,7 +20,7 @@
  * Benchmark: how fast are edits queued for moderation?
  *
  * Usage:
- *	php maintenance/run.php `pwd`/extensions/Moderation/tests/benchmarks/queueEdit.php
+ *	php maintenance/run.php ./extensions/Moderation/tests/benchmarks/queueEdit.php
  */
 
 namespace MediaWiki\Moderation\Tests;

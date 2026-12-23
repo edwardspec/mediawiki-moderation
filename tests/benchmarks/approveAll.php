@@ -20,7 +20,7 @@
  * Benchmark: how fast is ApproveAll on Special:Moderation?
  *
  * Usage:
- *	php maintenance/run.php `pwd`/extensions/Moderation/tests/benchmarks/approveAll.php
+ *	php maintenance/run.php ./extensions/Moderation/tests/benchmarks/approveAll.php
  */
 
 namespace MediaWiki\Moderation\Tests;

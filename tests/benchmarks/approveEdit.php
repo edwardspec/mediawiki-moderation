@@ -2,7 +2,7 @@
 
 /*
 	Extension:Moderation - MediaWiki extension.
-	Copyright (C) 2018-2025 Edward Chernenko.
+	Copyright (C) 2018-2026 Edward Chernenko.
 
 	This program is free software; you can redistribute it and/or modify
 	it under the terms of the GNU General Public License as published by
@@ -20,7 +20,7 @@
  * Benchmark: how fast is Approve on Special:Moderation?
  *
  * Usage:
- *	php maintenance/run.php `pwd`/extensions/Moderation/tests/benchmarks/approveEdit.php
+ *	php maintenance/run.php ./extensions/Moderation/tests/benchmarks/approveEdit.php
  */
 
 namespace MediaWiki\Moderation\Tests;
