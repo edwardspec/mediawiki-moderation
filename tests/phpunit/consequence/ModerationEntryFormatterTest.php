@@ -2,7 +2,7 @@
 
 /*
 	Extension:Moderation - MediaWiki extension.
-	Copyright (C) 2020-2025 Edward Chernenko.
+	Copyright (C) 2020-2026 Edward Chernenko.
 
 	This program is free software; you can redistribute it and/or modify
 	it under the terms of the GNU General Public License as published by
@@ -220,6 +220,19 @@ class ModerationEntryFormatterTest extends ModerationUnitTestCase {
 					return '{MergedRevisionLink:' . $title->getNamespace() . '|' .
 						$title->getDBKey() . '|' . ( $query['diff'] ?? 'unknown' ) . '}';
 				} );
+
+		if ( isset( $row->ip ) || $row->user === 0 ) {
+			$expectedIp = $row->user === 0 ? $row->user_text : $row->ip;
+			$this->linkRenderer->expects( $this->any() )
+				->method( 'makeExternalLink' )->with(
+					$this->identicalTo( '(moderation-whois-link-url: ' . $expectedIp . ')' ),
+					$this->identicalTo( '(moderation-whois-link-text)' ),
+					$this->isInstanceOf( Title::class )
+				)->willReturn( '{WhoisLink:' . $expectedIp . '}' );
+		} else {
+			$this->linkRenderer->expects( $this->never() )->method( 'makeExternalLink' );
+		}
+
 		$this->context->expects( $this->any() )->method( 'msg' )
 			->willReturnCallback( static function ( $key, ...$args ) use ( $lang ) {
 				return wfMessage( $key, ...$args )->inLanguage( $lang );
@@ -263,16 +276,6 @@ class ModerationEntryFormatterTest extends ModerationUnitTestCase {
 			'/\{Row:([^}]+)\}/', static function ( $matches ) use ( $row ) {
 				$field = $matches[1];
 				return $row->$field;
-			},
-			$expectedResult
-		);
-		$expectedResult = preg_replace_callback(
-			'/\{WhoisLink:([^}]+)\}/', static function ( $matches ) {
-				$ip = $matches[1];
-				return '<sup class="whois plainlinks">[' . Linker::makeExternalLink(
-					'(moderation-whois-link-url: ' . $ip . ')',
-					'(moderation-whois-link-text)'
-				) . ']</sup>';
 			},
 			$expectedResult
 		);
@@ -338,11 +341,11 @@ class ModerationEntryFormatterTest extends ModerationUnitTestCase {
 			] ],
 			'pending edit, logged-in author, moderator is checkuser (should see Whois link)' => [ [
 				'fields' => [ 'ip' => '10.11.12.13' ],
-				'expectedResult' => '<span class="modline">({ActionLink:show}) . .  {PageLink:{Row:namespace}|{Row:title}} {FormattedTime} . . {CharDiff} . . {AuthorUserLink}{WhoisLink:10.11.12.13}  <span class="comment">({Row:comment})</span> [{ActionLink:approve} {ActionLink:approveall} . . {ActionLink:reject} {ActionLink:rejectall}] . . [{ActionLink:block}]</span>'
+				'expectedResult' => '<span class="modline">({ActionLink:show}) . .  {PageLink:{Row:namespace}|{Row:title}} {FormattedTime} . . {CharDiff} . . {AuthorUserLink}<sup class="whois plainlinks">[{WhoisLink:10.11.12.13}]</sup>  <span class="comment">({Row:comment})</span> [{ActionLink:approve} {ActionLink:approveall} . . {ActionLink:reject} {ActionLink:rejectall}] . . [{ActionLink:block}]</span>'
 			] ],
 			'pending edit, anonymous author (should see Whois link)' => [ [
 				'fields' => [ 'user' => 0, 'user_text' => '10.20.30.40' ],
-				'expectedResult' => '<span class="modline">({ActionLink:show}) . .  {PageLink:{Row:namespace}|{Row:title}} {FormattedTime} . . {CharDiff} . . {AuthorUserLink}{WhoisLink:10.20.30.40}  <span class="comment">({Row:comment})</span> [{ActionLink:approve} {ActionLink:approveall} . . {ActionLink:reject} {ActionLink:rejectall}] . . [{ActionLink:block}]</span>'
+				'expectedResult' => '<span class="modline">({ActionLink:show}) . .  {PageLink:{Row:namespace}|{Row:title}} {FormattedTime} . . {CharDiff} . . {AuthorUserLink}<sup class="whois plainlinks">[{WhoisLink:10.20.30.40}]</sup>  <span class="comment">({Row:comment})</span> [{ActionLink:approve} {ActionLink:approveall} . . {ActionLink:reject} {ActionLink:rejectall}] . . [{ActionLink:block}]</span>'
 			] ],
 			'pending edit, edit conflict, moderator is automoderated' => [ [
 				'moderatorIsAutomoderated' => true,

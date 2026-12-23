@@ -2,7 +2,7 @@
 
 /*
 	Extension:Moderation - MediaWiki extension.
-	Copyright (C) 2018-2025 Edward Chernenko.
+	Copyright (C) 2018-2026 Edward Chernenko.
 
 	This program is free software; you can redistribute it and/or modify
 	it under the terms of the GNU General Public License as published by
@@ -251,7 +251,7 @@ class ModerationEntryFormatter extends ModerationEntry {
 			$url = $this->msg( 'moderation-whois-link-url', $ip )->plain();
 			$text = $this->msg( 'moderation-whois-link-text' )->plain();
 
-			$link = Linker::makeExternalLink( $url, $text );
+			$link = $this->linkRenderer->makeExternalLink( $url, $text, $title );
 			$line .= Xml::tags( 'sup', [ 'class' => 'whois plainlinks' ], "[$link]" );
 		}
 
