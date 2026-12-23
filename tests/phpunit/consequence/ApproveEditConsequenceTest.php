@@ -2,7 +2,7 @@
 
 /*
 	Extension:Moderation - MediaWiki extension.
-	Copyright (C) 2020-2025 Edward Chernenko.
+	Copyright (C) 2020-2026 Edward Chernenko.
 
 	This program is free software; you can redistribute it and/or modify
 	it under the terms of the GNU General Public License as published by
@@ -197,7 +197,7 @@ class ApproveEditConsequenceTest extends ModerationUnitTestCase {
 		$this->assertFalse( $status->isOK(),
 			"ApproveEditConsequence returned incorrect Success for unresolvable edit conflict." );
 
-		$this->assertSame( 'moderation-edit-conflict', $status->getMessage()->getKey(),
+		$this->assertTrue( $status->hasMessage( 'moderation-edit-conflict' ),
 			"ApproveEditConsequence didn't return \"moderation-edit-conflict\" error." );
 
 		$this->assertSame( $revid2, $title->getLatestRevID( IDBAccessObject::READ_LATEST ),

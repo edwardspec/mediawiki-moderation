@@ -2,7 +2,7 @@
 
 /*
 	Extension:Moderation - MediaWiki extension.
-	Copyright (C) 2020-2025 Edward Chernenko.
+	Copyright (C) 2020-2026 Edward Chernenko.
 
 	This program is free software; you can redistribute it and/or modify
 	it under the terms of the GNU General Public License as published by
@@ -172,7 +172,8 @@ class HooksTest extends ModerationUnitTestCase {
 		} else {
 			$this->assertFalse( $status->isOK(),
 				"Non-automoderated user wasn't disallowed to revert image to previous revision." );
-			$this->assertSame( 'moderation-revert-not-allowed', $status->getMessage()->getKey() );
+			$this->assertTrue( $status->hasMessage( 'moderation-revert-not-allowed' ),
+				"Reverting image via API didn't return \"moderation-revert-not-allowed\" error." );
 		}
 	}
 
@@ -216,7 +217,8 @@ class HooksTest extends ModerationUnitTestCase {
 		} else {
 			$this->assertFalse( $status->isOK(),
 				"Non-automoderated user wasn't disallowed to rotate image." );
-			$this->assertSame( 'moderation-imagerotate-not-allowed', $status->getMessage()->getKey() );
+			$this->assertTrue( $status->hasMessage( 'moderation-imagerotate-not-allowed' ),
+				"Rotating image via API didn't return \"moderation-imagerotate-not-allowed\" error." );
 		}
 	}
 

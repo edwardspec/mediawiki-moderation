@@ -2,7 +2,7 @@
 
 /*
 	Extension:Moderation - MediaWiki extension.
-	Copyright (C) 2018-2025 Edward Chernenko.
+	Copyright (C) 2018-2026 Edward Chernenko.
 
 	This program is free software; you can redistribute it and/or modify
 	it under the terms of the GNU General Public License as published by
@@ -75,7 +75,7 @@ class BenchmarkQueueMove extends ModerationBenchmark {
 		$status = $mp->move( $this->getUser(), 'Reason for moving #' . $i );
 
 		Assert::postcondition(
-			( $status->getMessage()->getKey() == 'moderation-move-queued' ),
+			$status->hasMessage( 'moderation-move-queued' ),
 			'Move not queued'
 		);
 	}
