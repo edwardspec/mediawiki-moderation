@@ -2,7 +2,7 @@
 
 /*
 	Extension:Moderation - MediaWiki extension.
-	Copyright (C) 2020-2025 Edward Chernenko.
+	Copyright (C) 2020-2026 Edward Chernenko.
 
 	This program is free software; you can redistribute it and/or modify
 	it under the terms of the GNU General Public License as published by
@@ -27,7 +27,6 @@ use MediaWiki\Config\ServiceOptions;
 use MediaWiki\Logger\LoggerFactory;
 use MediaWiki\MediaWikiServices;
 use MediaWiki\Moderation\Hook\HookRunner;
-use ObjectCache;
 use RequestContext;
 use SpecialPage;
 
@@ -108,7 +107,7 @@ return [
 		return new ModerationNotifyModerator(
 			$services->getLinkRenderer(),
 			$services->getService( 'Moderation.EntryFactory' ),
-			ObjectCache::getLocalClusterInstance()
+			$services->getObjectCacheFactory()->getLocalClusterInstance()
 		);
 	},
 	'Moderation.Preload' => static function ( MediaWikiServices $services ): ModerationPreload {
@@ -128,7 +127,7 @@ return [
 	},
 	'Moderation.VersionCheck' => static function ( MediaWikiServices $services ): ModerationVersionCheck {
 		return new ModerationVersionCheck(
-			new CachedBagOStuff( ObjectCache::getLocalClusterInstance() ),
+			new CachedBagOStuff( $services->getObjectCacheFactory()->getLocalClusterInstance() ),
 			$services->getDBLoadBalancer()
 		);
 	},
