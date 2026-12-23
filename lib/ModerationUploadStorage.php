@@ -2,7 +2,7 @@
 
 /*
 	Extension:Moderation - MediaWiki extension.
-	Copyright (C) 2019-2021 Edward Chernenko.
+	Copyright (C) 2019-2026 Edward Chernenko.
 
 	This program is free software; you can redistribute it and/or modify
 	it under the terms of the GNU General Public License as published by
@@ -23,7 +23,7 @@
 namespace MediaWiki\Moderation;
 
 use MediaWiki\MediaWikiServices;
-use MWException;
+use RuntimeException;
 use UploadStash;
 use User;
 
@@ -66,7 +66,7 @@ class ModerationUploadStorage {
 			// to a modern approach (one UploadStash that belongs to our reserved user).
 			$user = User::newSystemUser( self::USERNAME, [ 'steal' => true ] );
 			if ( !$user ) {
-				throw new MWException( __METHOD__ . ': unable to create user.' );
+				throw new RuntimeException( __METHOD__ . ': unable to create user.' );
 			}
 
 			self::migrateFromPerUploaderStashes( $user );

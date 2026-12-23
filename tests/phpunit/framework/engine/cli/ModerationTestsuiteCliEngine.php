@@ -27,7 +27,7 @@ use Exception;
 use FormatJson;
 use LogicException;
 use MediaWiki\Shell\Shell;
-use MWException;
+use UnexpectedValueException;
 use User;
 
 class ModerationTestsuiteCliEngine extends ModerationTestsuiteEngine {
@@ -93,7 +93,6 @@ class ModerationTestsuiteCliEngine extends ModerationTestsuiteEngine {
 	 * @param string $method
 	 * @param array $postData
 	 * @return IModerationTestsuiteResponse
-	 * @throws MWException
 	 */
 	protected function httpRequestInternal( $url, $method, array $postData ) {
 		global $wgServerName, $IP;
@@ -213,7 +212,7 @@ class ModerationTestsuiteCliEngine extends ModerationTestsuiteEngine {
 			$this->getLogger()->error( '[CliEngine] Non-serialized text printed by cliInvoke.php', [
 				'printedOutput' => $output
 			] );
-			throw new MWException( "Non-serialized text printed by cliInvoke.php $errorContext" );
+			throw new UnexpectedValueException( "Non-serialized text printed by cliInvoke.php $errorContext" );
 		}
 
 		if ( !empty( $result['exceptionText'] ) ) {
@@ -226,7 +225,7 @@ class ModerationTestsuiteCliEngine extends ModerationTestsuiteEngine {
 			$this->getLogger()->error( '[CliEngine] No FauxResponse', [
 				'capturedContent' => $result['capturedContent']
 			] );
-			throw new MWException( "no FauxResponse $errorContext" );
+			throw new UnexpectedValueException( "no FauxResponse $errorContext" );
 		}
 
 		/* Remember the newly set cookies */

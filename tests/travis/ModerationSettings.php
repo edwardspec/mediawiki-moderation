@@ -2,7 +2,7 @@
 
 /*
 	Extension:Moderation - MediaWiki extension.
-	Copyright (C) 2018-2025 Edward Chernenko.
+	Copyright (C) 2018-2026 Edward Chernenko.
 
 	This program is free software; you can redistribute it and/or modify
 	it under the terms of the GNU General Public License as published by
@@ -24,7 +24,7 @@
 if ( getenv( 'ENV_TEST_CHANNEL' ) ) {
 	$wgDBname .= "_thread" . getenv( 'ENV_TEST_CHANNEL' );
 } elseif ( getenv( 'PARALLEL_PHPUNIT_TESTS' ) && class_exists( 'MediaWikiIntegrationTestCase' ) ) {
-	throw new MWException( "ENV_TEST_CHANNEL not defined! Parallel testing is not possible." );
+	throw new InvalidArgumentException( "ENV_TEST_CHANNEL not defined! Parallel testing is not possible." );
 }
 
 # URL of the testwiki (as configured in .travis.yml).

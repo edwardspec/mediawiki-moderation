@@ -2,7 +2,7 @@
 
 /*
 	Extension:Moderation - MediaWiki extension.
-	Copyright (C) 2020-2023 Edward Chernenko.
+	Copyright (C) 2020-2026 Edward Chernenko.
 
 	This program is free software; you can redistribute it and/or modify
 	it under the terms of the GNU General Public License as published by
@@ -23,10 +23,10 @@
 namespace MediaWiki\Moderation\Tests;
 
 use IContextSource;
+use LogicException;
 use MediaWiki\MediaWikiServices;
 use MediaWiki\Moderation\ActionFactory;
 use MediaWiki\Moderation\ModerationAction;
-use MWException;
 use Wikimedia\TestingAccessWrapper;
 
 /**
@@ -54,7 +54,7 @@ trait MockModerationActionTrait {
 		$factoryMock->method( 'makeAction' )->will( $this->returnCallback(
 			static function ( IContextSource $context ) use ( $actionMock, $actionName ) {
 				if ( $context->getRequest()->getVal( 'modaction' ) !== $actionName ) {
-					throw new MWException(
+					throw new LogicException(
 						"This mocked ActionFactory only supports modaction=$actionName." );
 				}
 

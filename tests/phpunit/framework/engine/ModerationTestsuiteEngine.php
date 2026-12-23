@@ -2,7 +2,7 @@
 
 /*
 	Extension:Moderation - MediaWiki extension.
-	Copyright (C) 2017-2024 Edward Chernenko.
+	Copyright (C) 2017-2026 Edward Chernenko.
 
 	This program is free software; you can redistribute it and/or modify
 	it under the terms of the GNU General Public License as published by
@@ -27,10 +27,10 @@
 namespace MediaWiki\Moderation\Tests;
 
 use FormatJson;
+use InvalidArgumentException;
 use MediaWiki\MediaWikiServices;
 use MediaWiki\Moderation\ModerationCompatTools;
 use MediaWiki\Moderation\ModerationVersionCheck;
-use MWException;
 use User;
 
 abstract class ModerationTestsuiteEngine implements IModerationTestsuiteEngine {
@@ -289,7 +289,7 @@ abstract class ModerationTestsuiteEngine implements IModerationTestsuiteEngine {
 	 */
 	public function escapeDbSandbox() {
 		if ( !(bool)getenv( 'PHPUNIT_USE_NORMAL_TABLES' ) ) {
-			throw new MWException(
+			throw new InvalidArgumentException(
 				'To run Moderation testsuite, PHPUnit needs PHPUNIT_USE_NORMAL_TABLES=1 in enviroment.' );
 		}
 

@@ -2,7 +2,7 @@
 
 /*
 	Extension:Moderation - MediaWiki extension.
-	Copyright (C) 2020 Edward Chernenko.
+	Copyright (C) 2020-2026 Edward Chernenko.
 
 	This program is free software; you can redistribute it and/or modify
 	it under the terms of the GNU General Public License as published by
@@ -22,9 +22,9 @@
 
 namespace MediaWiki\Moderation\Tests;
 
+use InvalidArgumentException;
 use MediaWiki\Moderation\IConsequence;
 use MediaWiki\Moderation\IConsequenceManager;
-use MWException;
 
 class MockConsequenceManager implements IConsequenceManager {
 	/**
@@ -71,7 +71,7 @@ class MockConsequenceManager implements IConsequenceManager {
 	 */
 	public function mockResult( $class, $result ) {
 		if ( !class_exists( $class ) ) {
-			throw new MWException( __METHOD__ . ": unknown class $class." );
+			throw new InvalidArgumentException( __METHOD__ . ": unknown class $class." );
 		}
 
 		if ( !isset( $this->mockedResults[$class] ) ) {

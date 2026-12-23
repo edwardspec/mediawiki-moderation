@@ -2,7 +2,7 @@
 
 /*
 	Extension:Moderation - MediaWiki extension.
-	Copyright (C) 2015-2024 Edward Chernenko.
+	Copyright (C) 2015-2026 Edward Chernenko.
 
 	This program is free software; you can redistribute it and/or modify
 	it under the terms of the GNU General Public License as published by
@@ -22,7 +22,7 @@
 
 namespace MediaWiki\Moderation\Tests;
 
-use MWException;
+use LogicException;
 
 class ModerationTestsuiteHTML extends ModerationTestHTML {
 
@@ -43,7 +43,7 @@ class ModerationTestsuiteHTML extends ModerationTestHTML {
 	 */
 	public function loadUrl( $url ) {
 		if ( !$this->engine ) {
-			throw new MWException(
+			throw new LogicException(
 				"This ModerationTestsuiteHTML object can't use load(\$url), " .
 				"it was created without ModerationTestsuiteEngine." );
 		}

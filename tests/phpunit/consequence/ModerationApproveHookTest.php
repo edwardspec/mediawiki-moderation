@@ -25,13 +25,13 @@ namespace MediaWiki\Moderation\Tests;
 use DeferredUpdates;
 use ExtensionRegistry;
 use IDBAccessObject;
+use InvalidArgumentException;
 use LogEntryBase;
 use ManualLogEntry;
 use MediaWiki\MediaWikiServices;
 use MediaWiki\Moderation\ModerationApproveHook;
 use MediaWiki\Moderation\ModerationNewChange;
 use MediaWiki\Title\Title;
-use MWException;
 use Psr\Log\NullLogger;
 use RecentChange;
 use TestUser;
@@ -699,7 +699,7 @@ class ModerationApproveHookTest extends ModerationUnitTestCase {
 			} elseif ( $type == ModerationNewChange::MOD_TYPE_MOVE ) {
 				$this->makeMove( $title, $user, $extraInfo['newTitle'], $extraInfo['createRedirect'] );
 			} else {
-				throw new MWException( "Unknown type: $type" );
+				throw new InvalidArgumentException( "Unknown type: $type" );
 			}
 		}
 

@@ -2,7 +2,7 @@
 
 /*
 	Extension:Moderation - MediaWiki extension.
-	Copyright (C) 2020-2021 Edward Chernenko.
+	Copyright (C) 2020-2026 Edward Chernenko.
 
 	This program is free software; you can redistribute it and/or modify
 	it under the terms of the GNU General Public License as published by
@@ -27,7 +27,7 @@ use LocalRepo;
 use MediaWiki\MediaWikiServices;
 use MediaWiki\Moderation\ModerationActionShowImage;
 use MediaWiki\Request\FauxRequest;
-use MWException;
+use RuntimeException;
 use UnregisteredLocalFile;
 
 require_once __DIR__ . "/autoload.php";
@@ -55,7 +55,7 @@ class ModerationActionShowImageTest extends ModerationUnitTestCase {
 
 		$srcPath = __DIR__ . '/../../resources/' . $srcFilename;
 		if ( !file_exists( $srcPath ) ) {
-			throw new MWException( "Test image not found: $srcPath" );
+			throw new RuntimeException( "Test image not found: $srcPath" );
 		}
 
 		$row = (object)[

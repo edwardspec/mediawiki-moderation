@@ -22,7 +22,7 @@ use MediaWiki\MediaWikiServices;
 use MediaWiki\Moderation\ModerationCompatTools;
 use MediaWiki\Title\Title;
 use MediaWikiIntegrationTestCase;
-use MWException;
+use RuntimeException;
 use Stringable;
 use TestUser;
 use User;
@@ -272,7 +272,7 @@ class ModerationTestsuite {
 	private function createTestUser( $name, $groups = [] ) {
 		$user = User::createNew( $name );
 		if ( !$user ) {
-			throw new MWException( __METHOD__ . ": failed to create User:$name." );
+			throw new RuntimeException( __METHOD__ . ": failed to create User:$name." );
 		}
 
 		TestUser::setPasswordForUser( $user, self::TEST_PASSWORD );
@@ -452,7 +452,7 @@ class ModerationTestsuite {
 				// @phan-suppress-next-line SecurityCheck-SQLInjection - false positive
 				$dbw->insert( $table, $row, __METHOD__ );
 				if ( $dbw->affectedRows() != 1 ) {
-					throw new MWException( 'createTestUsers: loading from cache failed.' );
+					throw new RuntimeException( 'createTestUsers: loading from cache failed.' );
 				}
 
 				if ( $valueSaved ) {
@@ -462,7 +462,7 @@ class ModerationTestsuite {
 					// with "SELECT .. ORDER BY" in makePrepopulateDbCache()).
 					$insertId = $dbw->insertId();
 					if ( $insertId != $valueSaved ) {
-						throw new MWException( "PostgreSQL: incorrect field ID: insertId=$insertId, " .
+						throw new RuntimeException( "PostgreSQL: incorrect field ID: insertId=$insertId, " .
 							"expected $keyField=$valueSaved." );
 					}
 				}

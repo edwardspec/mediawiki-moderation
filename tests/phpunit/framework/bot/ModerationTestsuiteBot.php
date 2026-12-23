@@ -2,7 +2,7 @@
 
 /*
 	Extension:Moderation - MediaWiki extension.
-	Copyright (C) 2018-2024 Edward Chernenko.
+	Copyright (C) 2018-2026 Edward Chernenko.
 
 	This program is free software; you can redistribute it and/or modify
 	it under the terms of the GNU General Public License as published by
@@ -22,8 +22,8 @@
 
 namespace MediaWiki\Moderation\Tests;
 
+use InvalidArgumentException;
 use MediaWiki\Title\Title;
-use MWException;
 
 abstract class ModerationTestsuiteBot {
 
@@ -57,7 +57,7 @@ abstract class ModerationTestsuiteBot {
 				return new ModerationTestsuiteNonApiBot( $t );
 		}
 
-		throw new MWException( 'Unsupported method in ' . __METHOD__ );
+		throw new InvalidArgumentException( 'Unsupported method in ' . __METHOD__ );
 	}
 
 	/**

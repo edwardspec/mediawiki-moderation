@@ -2,7 +2,7 @@
 
 /*
 	Extension:Moderation - MediaWiki extension.
-	Copyright (C) 2018-2024 Edward Chernenko.
+	Copyright (C) 2018-2026 Edward Chernenko.
 
 	This program is free software; you can redistribute it and/or modify
 	it under the terms of the GNU General Public License as published by
@@ -22,9 +22,9 @@
 
 namespace MediaWiki\Moderation\Tests;
 
+use LogicException;
 use MediaWiki\EditPage\EditPage;
 use MediaWiki\Title\Title;
-use MWException;
 
 class ModerationTestsuiteNonApiBot extends ModerationTestsuiteBot {
 	/**
@@ -153,7 +153,7 @@ class ModerationTestsuiteNonApiBot extends ModerationTestsuiteBot {
 			}
 
 			// Sanity check: Special:Movepage doesn't print a HTTP redirect.
-			throw new MWException( __METHOD__ . ": unexpected HTTP redirect, " .
+			throw new LogicException( __METHOD__ . ": unexpected HTTP redirect, " .
 				"expected either success text or ($interceptMsg) message." );
 		}
 
@@ -174,7 +174,7 @@ class ModerationTestsuiteNonApiBot extends ModerationTestsuiteBot {
 				// "success!" message (ModerationQueuedSuccessException)
 				// wasn't used for some reason. This would be a bug,
 				// so let's throw an exception to make the test fail.
-				throw new MWException( __METHOD__ . ": message $interceptMsg was printed " .
+				throw new LogicException( __METHOD__ . ": message $interceptMsg was printed " .
 					'as an error, not via "successfully intercepted" exception.' );
 			}
 
@@ -198,7 +198,7 @@ class ModerationTestsuiteNonApiBot extends ModerationTestsuiteBot {
 		// No errors were found, however but a customized "success!" message
 		// (ModerationQueuedSuccessException) wasn't printed either.
 		// This would be a bug, so let's throw an exception to make the test fail.
-		throw new MWException( __METHOD__ . ": no errors were found, but the output " .
+		throw new LogicException( __METHOD__ . ": no errors were found, but the output " .
 			"doesn't contain \"successfully intercepted\" message." );
 	}
 }

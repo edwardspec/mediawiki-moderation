@@ -23,11 +23,11 @@
 namespace MediaWiki\Moderation\Tests;
 
 use DatabaseLogEntry;
+use InvalidArgumentException;
 use MediaWiki\Moderation\ModerationActionShowImage;
 use MediaWiki\Moderation\ModerationCompatTools;
 use MediaWiki\Moderation\ModerationUploadStorage;
 use MediaWiki\Title\Title;
-use MWException;
 use SpecialPage;
 use User;
 
@@ -712,7 +712,7 @@ class ModerationActionTest extends ModerationTestCase {
 		}
 
 		if ( !$this->modaction ) {
-			throw new MWException( __CLASS__ . ": parameter 'modaction' is required" );
+			throw new InvalidArgumentException( __CLASS__ . ": parameter 'modaction' is required" );
 		}
 
 		if ( $this->expectLogEntry === null ) {

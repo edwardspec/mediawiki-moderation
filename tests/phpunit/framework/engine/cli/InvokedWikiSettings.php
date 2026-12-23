@@ -116,7 +116,7 @@ function wfModerationTestsuiteCliLogin() {
 		$manager = MediaWikiServices::getInstance()->getAuthManager();
 		$status = $manager->autoCreateUser( $user, AuthManager::AUTOCREATE_SOURCE_SESSION, true );
 		if ( !$status->isOK() && !( $expectedId === 0 && $status->hasMessage( 'noname' ) ) ) {
-			throw new MWException( "Failed to login as User:$expectedName (#$expectedId)." );
+			throw new RuntimeException( "Failed to login as User:$expectedName (#$expectedId)." );
 		}
 
 		RequestContext::getMain()->setUser( $user );

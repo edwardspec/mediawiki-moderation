@@ -2,7 +2,7 @@
 
 /*
 	Extension:Moderation - MediaWiki extension.
-	Copyright (C) 2018-2024 Edward Chernenko.
+	Copyright (C) 2018-2026 Edward Chernenko.
 
 	This program is free software; you can redistribute it and/or modify
 	it under the terms of the GNU General Public License as published by
@@ -22,11 +22,10 @@
 
 namespace MediaWiki\Moderation\Tests;
 
+use InvalidArgumentException;
 use MediaWiki\MediaWikiServices;
 use MediaWiki\Moderation\ModerationCompatTools;
 use MediaWiki\Title\Title;
-use MWException;
-use UnexpectedValueException;
 use User;
 
 require_once __DIR__ . "/../../framework/ModerationTestsuite.php";
@@ -226,7 +225,7 @@ class ModerationInterceptTest extends ModerationTestCase {
 					break;
 
 				default:
-					throw new UnexpectedValueException( __CLASS__ . ": unknown key {$key} in options" );
+					throw new InvalidArgumentException( __CLASS__ . ": unknown key {$key} in options" );
 			}
 		}
 	}
@@ -353,7 +352,7 @@ class ModerationInterceptTest extends ModerationTestCase {
 				break;
 
 			default:
-				throw new MWException( 'Unknown "action" requested in TestSet of ' . __CLASS__ );
+				throw new InvalidArgumentException( 'Unknown "action" requested in TestSet of ' . __CLASS__ );
 		}
 	}
 }

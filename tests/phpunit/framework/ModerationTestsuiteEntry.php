@@ -2,7 +2,7 @@
 
 /*
 	Extension:Moderation - MediaWiki extension.
-	Copyright (C) 2015-2025 Edward Chernenko.
+	Copyright (C) 2015-2026 Edward Chernenko.
 
 	This program is free software; you can redistribute it and/or modify
 	it under the terms of the GNU General Public License as published by
@@ -25,7 +25,6 @@ namespace MediaWiki\Moderation\Tests;
 use DomElement;
 use DOMText;
 use MediaWiki\Moderation\ModerationCompatTools;
-use MWException;
 use UnexpectedValueException;
 use User;
 
@@ -294,7 +293,7 @@ class ModerationTestsuiteEntry {
 		/* Either Block or Unblock link always exists */
 		$url = $this->blockLink ?? $this->unblockLink;
 		if ( !$url ) {
-			throw new MWException( 'getAnyLink(): no links found' );
+			throw new UnexpectedValueException( 'getAnyLink(): no links found' );
 		}
 
 		return $url;
