@@ -2,6 +2,10 @@ List of changes between releases of Extension:Moderation.
 
 == master branch (1.9.x versions) ==
 
+No changes since Moderation 1.9.24.
+
+== Moderation 1.9.24 ==
+
 Features:
 * Support MediaWiki 1.47.
 * Temporary accounts can now see the message "To skip moderation in the future, please sign up".
