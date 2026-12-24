@@ -32,7 +32,7 @@ class ModerationTestsuiteHTML extends ModerationTestHTML {
 	/**
 	 * @param IModerationTestsuiteEngine|null $engine
 	 */
-	public function __construct( IModerationTestsuiteEngine $engine = null ) {
+	public function __construct( ?IModerationTestsuiteEngine $engine = null ) {
 		$this->engine = $engine;
 	}
 

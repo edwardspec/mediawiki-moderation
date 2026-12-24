@@ -223,7 +223,7 @@ class ModerationTestHTML extends DOMDocument {
 	 * @param DOMElement|null $formElement
 	 * @return DOMElement[]
 	 */
-	public function getFormElements( DOMElement $formElement = null ) {
+	public function getFormElements( ?DOMElement $formElement = null ) {
 		if ( !$formElement ) {
 			$formElement = $this;
 		}

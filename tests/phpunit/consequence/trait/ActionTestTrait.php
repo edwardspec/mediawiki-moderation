@@ -2,7 +2,7 @@
 
 /*
 	Extension:Moderation - MediaWiki extension.
-	Copyright (C) 2020-2023 Edward Chernenko.
+	Copyright (C) 2020-2026 Edward Chernenko.
 
 	This program is free software; you can redistribute it and/or modify
 	it under the terms of the GNU General Public License as published by
@@ -46,7 +46,7 @@ trait ActionTestTrait {
 	 *
 	 * @phan-param class-string $class
 	 */
-	private function makeActionForTesting( $class, callable $setupMocks = null ) {
+	private function makeActionForTesting( $class, ?callable $setupMocks = null ) {
 		$context = new RequestContext();
 		$entryFactory = $this->createMock( EntryFactory::class );
 		$manager = $this->createMock( IConsequenceManager::class );

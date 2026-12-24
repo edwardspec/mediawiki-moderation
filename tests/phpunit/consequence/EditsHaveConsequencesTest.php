@@ -372,7 +372,7 @@ class EditsHaveConsequencesTest extends ModerationUnitTestCase {
 	 * @param Content|null $newContent Optional, as most tests don't depend on what text is added.
 	 * @return Status
 	 */
-	private function makeEdit( Content $newContent = null ) {
+	private function makeEdit( ?Content $newContent = null ) {
 		$this->content = $newContent ?? ContentHandler::makeContent( 'Some text', null, CONTENT_MODEL_WIKITEXT );
 		$this->summary = 'Default edit summary for this test';
 

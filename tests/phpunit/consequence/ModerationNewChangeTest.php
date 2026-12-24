@@ -2,7 +2,7 @@
 
 /*
 	Extension:Moderation - MediaWiki extension.
-	Copyright (C) 2021-2024 Edward Chernenko.
+	Copyright (C) 2021-2026 Edward Chernenko.
 
 	This program is free software; you can redistribute it and/or modify
 	it under the terms of the GNU General Public License as published by
@@ -743,8 +743,8 @@ class ModerationNewChangeTest extends ModerationUnitTestCase {
 	 * @param string[] $methods Array of method names to mock (for MockBuilder::setMethods()).
 	 * @return \PHPUnit\Framework\MockObject\MockObject
 	 */
-	private function makeNewChange( Title $title = null, User $user = null,
-		callable $setupMocks = null, array $methods = []
+	private function makeNewChange( ?Title $title = null, ?User $user = null,
+		?callable $setupMocks = null, array $methods = []
 	) {
 		$manager = $this->createMock( IConsequenceManager::class );
 		$blockCheck = $this->createMock( ModerationBlockCheck::class );

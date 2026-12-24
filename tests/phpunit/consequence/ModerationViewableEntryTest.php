@@ -2,7 +2,7 @@
 
 /*
 	Extension:Moderation - MediaWiki extension.
-	Copyright (C) 2020-2025 Edward Chernenko.
+	Copyright (C) 2020-2026 Edward Chernenko.
 
 	This program is free software; you can redistribute it and/or modify
 	it under the terms of the GNU General Public License as published by
@@ -487,7 +487,7 @@ class ModerationViewableEntryTest extends ModerationUnitTestCase {
 	 * @param RevisionLookup|null $revisionLookup Optional, used to override result of getRevisionById().
 	 * @return ModerationViewableEntry
 	 */
-	private function makeViewableEntry( $fields, RevisionLookup $revisionLookup = null ) {
+	private function makeViewableEntry( $fields, ?RevisionLookup $revisionLookup = null ) {
 		$row = (object)$fields;
 		if ( !isset( $row->type ) ) {
 			$row->type = ModerationNewChange::MOD_TYPE_EDIT;

@@ -2,7 +2,7 @@
 
 /*
 	Extension:Moderation - MediaWiki extension.
-	Copyright (C) 2018-2025 Edward Chernenko.
+	Copyright (C) 2018-2026 Edward Chernenko.
 
 	This program is free software; you can redistribute it and/or modify
 	it under the terms of the GNU General Public License as published by
@@ -62,7 +62,7 @@ class ModerationTestUtil {
 		Title $title,
 		$newText = 'Whatever',
 		$summary = '',
-		User $user = null
+		?User $user = null
 	) {
 		$dbw = ModerationCompatTools::getDB( DB_PRIMARY );
 
@@ -97,7 +97,7 @@ class ModerationTestUtil {
 	 * @return string HTML of the result.
 	 */
 	public static function runSpecialModeration( User $user, array $params, $wasPosted = false,
-		IContextSource &$context = null
+		?IContextSource &$context = null
 	) {
 		$page = MediaWikiServices::getInstance()->getSpecialPageFactory()->getPage( 'Moderation' );
 
