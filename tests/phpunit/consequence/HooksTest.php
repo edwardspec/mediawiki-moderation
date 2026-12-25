@@ -259,7 +259,7 @@ class HooksTest extends ModerationUnitTestCase {
 
 		$this->assertTrue( $status->isOK(),
 			"Using action=query wasn't allowed when it shouldn't have been restricted: " .
-			$status->getMessage()->getKey()
+			$this->getStatusText( $status )
 		);
 	}
 

@@ -62,7 +62,7 @@ class ModerationApproveHookTest extends ModerationUnitTestCase {
 			// Precreate file with the same name.
 			$upload = $this->prepareTestUpload( $title );
 			$status = $upload->performUpload( '', '', false, $user );
-			$this->assertTrue( $status->isGood(), "Upload failed: " . $status->getMessage()->plain() );
+			$this->assertTrue( $status->isGood(), "Upload failed: " . $this->getStatusText( $status ) );
 		}
 
 		$approveHook = $this->makeApproveHook();
@@ -79,7 +79,7 @@ class ModerationApproveHookTest extends ModerationUnitTestCase {
 		// Now trigger an upload and determine if LogEntry was changed in the database.
 		$upload = $this->prepareTestUpload( $title, $this->anotherSampleImageFile );
 		$status = $upload->performUpload( '', '', false, $user );
-		$this->assertTrue( $status->isGood(), "Upload failed: " . $status->getMessage()->plain() );
+		$this->assertTrue( $status->isGood(), "Upload failed: " . $this->getStatusText( $status ) );
 
 		// Only uploading a new file should modify log_params (reuploads should leave it unmodified).
 		// Furthermore, if "revid" parameter is already not null, then it shouldn't be modified either.
@@ -941,7 +941,7 @@ class ModerationApproveHookTest extends ModerationUnitTestCase {
 			}
 		}
 
-		$this->assertTrue( $status->isGood(), "Move failed: " . $status->getMessage()->plain() );
+		$this->assertTrue( $status->isGood(), "Move failed: " . $this->getStatusText( $status ) );
 	}
 
 	/**

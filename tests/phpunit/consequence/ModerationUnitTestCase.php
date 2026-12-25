@@ -2,7 +2,7 @@
 
 /*
 	Extension:Moderation - MediaWiki extension.
-	Copyright (C) 2020-2025 Edward Chernenko.
+	Copyright (C) 2020-2026 Edward Chernenko.
 
 	This program is free software; you can redistribute it and/or modify
 	it under the terms of the GNU General Public License as published by
@@ -25,6 +25,8 @@ namespace MediaWiki\Moderation\Tests;
 use MediaWiki\Moderation\IConsequence;
 use MediaWiki\Tests\User\TempUser\TempUserTestTrait;
 use MediaWikiIntegrationTestCase;
+use RequestContext;
+use StatusValue;
 
 class ModerationUnitTestCase extends MediaWikiIntegrationTestCase {
 	use TempUserTestTrait;
@@ -106,5 +108,23 @@ class ModerationUnitTestCase extends MediaWikiIntegrationTestCase {
 		$this->setService( 'Moderation.ConsequenceManager', $manager );
 
 		return $manager;
+	}
+
+	/**
+	 * Convert Status object into a text message in "qqx" pseudolanguage.
+	 *
+	 * @param StatusValue $status
+	 * @return string
+	 */
+	public function getStatusText( $status ) {
+		if ( $status->isGood() ) {
+			return '(no-error)';
+		}
+
+		$formatter = $this->getServiceContainer()->getFormatterFactory()
+			->getStatusFormatter( RequestContext::getMain() );
+		$message = $formatter->getMessage( $status );
+
+		return $message->inLanguage( 'qqx' )->plain();
 	}
 }

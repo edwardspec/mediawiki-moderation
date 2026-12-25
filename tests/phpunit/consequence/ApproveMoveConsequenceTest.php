@@ -70,7 +70,7 @@ class ApproveMoveConsequenceTest extends ModerationUnitTestCase {
 		$status = $consequence->run();
 
 		$this->assertTrue( $status->isOK(),
-			"ApproveMoveConsequence failed: " . $status->getMessage()->plain() );
+			"ApproveMoveConsequence failed: " . $this->getStatusText( $status ) );
 		$this->assertTrue( $hookFired, "ApproveMoveConsequence: didn't move anything." );
 	}
 

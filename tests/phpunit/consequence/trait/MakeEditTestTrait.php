@@ -2,7 +2,7 @@
 
 /*
 	Extension:Moderation - MediaWiki extension.
-	Copyright (C) 2020-2021 Edward Chernenko.
+	Copyright (C) 2020-2026 Edward Chernenko.
 
 	This program is free software; you can redistribute it and/or modify
 	it under the terms of the GNU General Public License as published by
@@ -55,8 +55,13 @@ trait MakeEditTestTrait {
 		$rev = $updater->saveRevision( $summary, EDIT_INTERNAL );
 
 		$status = $updater->getStatus();
-		$this->assertTrue( $status->isGood(), "Edit failed: " . $status->getMessage()->plain() );
+		$this->assertTrue( $status->isGood(), "Edit failed: " . $this->getStatusText( $status ) );
 
 		return $rev ? $rev->getId() : 0;
 	}
+
+	// These methods are in ModerationUnitTestCase (this trait is used by its subclasses).
+
+	/** @inheritDoc */
+	abstract public function getStatusText( $status );
 }

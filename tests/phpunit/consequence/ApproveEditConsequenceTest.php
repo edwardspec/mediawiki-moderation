@@ -109,7 +109,7 @@ class ApproveEditConsequenceTest extends ModerationUnitTestCase {
 		$status = $consequence->run();
 
 		$this->assertTrue( $status->isOK(),
-			"ApproveEditConsequence failed: " . $status->getMessage()->plain() );
+			"ApproveEditConsequence failed: " . $this->getStatusText( $status ) );
 		$this->assertTrue( $hookFired, "ApproveEditConsequence: didn't edit anything." );
 	}
 
@@ -157,7 +157,7 @@ class ApproveEditConsequenceTest extends ModerationUnitTestCase {
 		$status = $consequence->run();
 
 		$this->assertTrue( $status->isOK(),
-			"ApproveEditConsequence failed: " . $status->getMessage()->plain() );
+			"ApproveEditConsequence failed: " . $this->getStatusText( $status ) );
 
 		$rev = $status->value['revision-record'] ?? $status->value['revision'];
 		$revid = $rev->getId();

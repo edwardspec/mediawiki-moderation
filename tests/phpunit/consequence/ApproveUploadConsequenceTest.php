@@ -2,7 +2,7 @@
 
 /*
 	Extension:Moderation - MediaWiki extension.
-	Copyright (C) 2020-2025 Edward Chernenko.
+	Copyright (C) 2020-2026 Edward Chernenko.
 
 	This program is free software; you can redistribute it and/or modify
 	it under the terms of the GNU General Public License as published by
@@ -73,7 +73,7 @@ class ApproveUploadConsequenceTest extends ModerationUnitTestCase {
 		$status = $consequence->run();
 
 		$this->assertTrue( $status->isOK(),
-			"ApproveUploadConsequence failed: " . $status->getMessage()->plain() );
+			"ApproveUploadConsequence failed: " . $this->getStatusText( $status ) );
 
 		// Check whether the newly approved file has been uploaded.
 		$file = MediaWikiServices::getInstance()->getRepoGroup()->findFile( $title->getText(), [ 'latest' => true ] );

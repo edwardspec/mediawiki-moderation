@@ -2,7 +2,7 @@
 
 /*
 	Extension:Moderation - MediaWiki extension.
-	Copyright (C) 2020-2025 Edward Chernenko.
+	Copyright (C) 2020-2026 Edward Chernenko.
 
 	This program is free software; you can redistribute it and/or modify
 	it under the terms of the GNU General Public License as published by
@@ -78,7 +78,7 @@ class QueueUploadConsequenceTest extends ModerationUnitTestCase {
 				false, // $watch
 				self::getTestUser( [ 'moderator', 'automoderated' ] )->getUser()
 			);
-			$this->assertTrue( $status->isOK(), "Upload failed: " . $status->getMessage()->plain() );
+			$this->assertTrue( $status->isOK(), "Upload failed: " . $this->getStatusText( $status ) );
 		}
 
 		if ( $opt->modblocked ) {

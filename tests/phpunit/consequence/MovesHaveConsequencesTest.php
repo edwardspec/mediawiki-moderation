@@ -2,7 +2,7 @@
 
 /*
 	Extension:Moderation - MediaWiki extension.
-	Copyright (C) 2020-2025 Edward Chernenko.
+	Copyright (C) 2020-2026 Edward Chernenko.
 
 	This program is free software; you can redistribute it and/or modify
 	it under the terms of the GNU General Public License as published by
@@ -112,7 +112,7 @@ class MovesHaveConsequencesTest extends ModerationUnitTestCase {
 		$status = $mp->move( $user, $reason, true );
 
 		$this->assertTrue( $status->isGood(),
-			"User can bypass moderation, but move() still failed: " . $status->getMessage()->plain() );
+			"User can bypass moderation, but move() still failed: " . $this->getStatusText( $status ) );
 
 		// The moderation was skipped, so should be no consequences.
 		$this->assertNoConsequences( $manager );
