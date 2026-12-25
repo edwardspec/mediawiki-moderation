@@ -24,6 +24,7 @@ namespace MediaWiki\Moderation;
 
 use ErrorPageError;
 use MediaWiki\Cache\LinkBatchFactory;
+use MediaWiki\Parser\ParserOutputFlags;
 use QueryPage;
 use Skin;
 use stdClass;
@@ -195,7 +196,7 @@ class SpecialModeration extends QueryPage {
 
 		$this->setHeaders();
 		$this->outputHeader();
-		$this->getOutput()->getMetadata()->setPreventClickjacking( true );
+		$this->getOutput()->getMetadata()->setOutputFlag( ParserOutputFlags::PREVENT_CLICKJACKING );
 
 		if ( $this->getRequest()->getVal( 'modaction' ) ) {
 			// Some action was requested.
