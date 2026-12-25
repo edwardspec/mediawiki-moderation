@@ -27,7 +27,7 @@ use MediaWiki\Cache\LinkBatchFactory;
 use QueryPage;
 use Skin;
 use stdClass;
-use Wikimedia\Rdbms\IDatabase;
+use Wikimedia\Rdbms\IReadableDatabase;
 use Wikimedia\Rdbms\IResultWrapper;
 use Xml;
 
@@ -135,7 +135,7 @@ class SpecialModeration extends QueryPage {
 	}
 
 	/**
-	 * @param IDatabase $db @phan-unused-param
+	 * @param IReadableDatabase $db @phan-unused-param
 	 * @param IResultWrapper $res
 	 */
 	protected function preprocessResults( $db, $res ) {
