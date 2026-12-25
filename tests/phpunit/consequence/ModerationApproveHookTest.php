@@ -398,12 +398,13 @@ class ModerationApproveHookTest extends ModerationUnitTestCase {
 		// Ensure that rev_timestamp of precreated revision is extremely far in the past
 		// and won't trigger "rev_timestamp ignored" situation
 		// unless the test specifically causes it.
-		$this->db->update( 'revision',
-			[ 'rev_timestamp' => $this->db->timestamp( '19700101000000' ) ],
+		$dbw = $this->getDb();
+		$dbw->update( 'revision',
+			[ 'rev_timestamp' => $dbw->timestamp( '19700101000000' ) ],
 			[ 'rev_id' => $revid ],
 			__METHOD__
 		);
-		$this->assertSame( 1, $this->db->affectedRows() );
+		$this->assertSame( 1, $dbw->affectedRows() );
 	}
 
 	/**
@@ -567,6 +568,21 @@ class ModerationApproveHookTest extends ModerationUnitTestCase {
 	}
 
 	/**
+	 * Returns true if CheckUser table has cuc_ip field (only in MediaWiki 1.43-1.45), false otherwise.
+	 *
+	 * @return bool
+	 */
+	protected function doesLegacyIpFieldExist() {
+		static $fieldExists = null;
+		if ( $fieldExists === null ) {
+			$dbr = MediaWikiServices::getInstance()->getDBLoadBalancer()->getMaintenanceConnectionRef( DB_PRIMARY );
+			$fieldExists = $dbr->fieldExists( 'cu_changes', 'cuc_ip', __METHOD__ );
+		}
+
+		return $fieldExists;
+	}
+
+	/**
 	 * Run the ApproveHook test with selected list of edits.
 	 * For each edit, Title, User and type ("edit" or "move") must be specified,
 	 * and also optional $task for ApproveHook itself (if null, then ApproveHook is NOT installed).
@@ -580,6 +596,8 @@ class ModerationApproveHookTest extends ModerationUnitTestCase {
 	 */
 	private function runApproveHookTest( array $todo, $deferUpdates = true ) {
 		static $pageNameSuffix = 0; // Added to default titles of pages, incremented each time.
+
+		$dbr = $this->getDb();
 
 		// Convert pagename and username parameters (#0 and #1) to Title/User objects
 		$todo = array_map( function ( $testParameters ) use ( &$pageNameSuffix ) {
@@ -745,8 +763,8 @@ class ModerationApproveHookTest extends ModerationUnitTestCase {
 				// For page moves, two revisions should have been modified:
 				// 1) "page was moved" null revision. (which is rc_this_oldid)
 				// 2) revision in newly created redirect. (next revision after (1))
-				$revIds[] = $this->db->selectField( 'revision', 'rev_id',
-					[ 'rev_id > ' . $this->db->addQuotes( $rc->mAttribs['rc_this_oldid'] ) ],
+				$revIds[] = $dbr->selectField( 'revision', 'rev_id',
+					[ 'rev_id > ' . $dbr->addQuotes( $rc->mAttribs['rc_this_oldid'] ) ],
 					__METHOD__,
 					[ 'ORDER BY' => 'rev_id' ]
 				);
@@ -788,7 +806,7 @@ class ModerationApproveHookTest extends ModerationUnitTestCase {
 					'cule_xff'
 				];
 
-				$legacyIpFieldExists = $this->db->fieldExists( 'cu_changes', 'cuc_ip', __METHOD__ );
+				$legacyIpFieldExists = $this->doesLegacyIpFieldExist();
 				if ( $legacyIpFieldExists ) {
 					// MediaWiki 1.43-1.45
 					$cucFields[] = 'cuc_agent';
@@ -816,7 +834,7 @@ class ModerationApproveHookTest extends ModerationUnitTestCase {
 					$tables[] = 'logging';
 					$joinConds['logging'] = [ 'INNER JOIN', [ 'log_id=cule_log_id' ] ];
 
-					$res = $this->db->select(
+					$res = $dbr->select(
 						$tables,
 						$culeFields,
 						[
@@ -887,7 +905,7 @@ class ModerationApproveHookTest extends ModerationUnitTestCase {
 				'log_actor' => $user->getActorId()
 			];
 
-			$log_ids = $this->db->selectFieldValues( 'logging', 'log_id', $logWhere, __METHOD__ );
+			$log_ids = $dbr->selectFieldValues( 'logging', 'log_id', $logWhere, __METHOD__ );
 			foreach ( $log_ids as $log_id ) {
 				$this->assertSame( $expectedTags, $taggedLogIds[$log_id] ?? null );
 				unset( $taggedLogIds[$log_id] );
