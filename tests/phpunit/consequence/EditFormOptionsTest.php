@@ -144,7 +144,6 @@ class EditFormOptionsTest extends ModerationUnitTestCase {
 			$editPage->importFormData( $request );
 		} else {
 			// MediaWiki 1.47+
-			// @phan-suppress-next-line PhanTypeMismatchArgumentProbablyReal, PhanTypeNonVarPassByRef
 			$editPage->importFormData( null );
 		}
 

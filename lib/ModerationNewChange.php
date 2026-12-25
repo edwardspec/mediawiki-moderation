@@ -335,7 +335,6 @@ class ModerationNewChange {
 		];
 		if ( $services->hasService( 'RecentChangeFactory' ) ) {
 			// MediaWiki 1.45-1.46+
-			// @phan-suppress-next-line PhanUndeclaredMethod
 			$recentChange = $services->getRecentChangeFactory()->createLogRecentChange( ...$logEntryParameters );
 		} else {
 			// MediaWiki 1.43-1.44

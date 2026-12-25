@@ -48,7 +48,6 @@ use WikiPage;
 
 if ( !class_exists( 'DummyNonTextContent' ) ) {
 	// MediaWiki 1.46+
-	// @phan-suppress-next-line PhanUndeclaredClassAliasOriginal, PhanUndeclaredClassReference
 	class_alias( DummyNonTextContent46::class, 'DummyNonTextContent' );
 }
 
@@ -223,10 +222,10 @@ class EditsHaveConsequencesTest extends ModerationUnitTestCase {
 			],
 		] );
 
-		// @phan-suppress-next-line PhanUndeclaredClassReference
 		$dummyHandlerClass = DummyNonTextContentHandler46::class;
 		if ( !class_exists( $dummyHandlerClass ) ) {
 			// MediaWiki 1.43-1.45
+			// @phan-suppress-next-line PhanUndeclaredClassReference
 			$dummyHandlerClass = DummyNonTextContentHandler::class;
 		}
 		$this->mergeMwGlobalArrayValue( 'wgContentHandlers', [
@@ -278,7 +277,6 @@ class EditsHaveConsequencesTest extends ModerationUnitTestCase {
 		$status = $this->makeEdit();
 		$this->assertTrue( $status->isOK(), 'Failed to save an edit.' );
 
-		// @phan-suppress-next-line PhanTypeArraySuspiciousNullable
 		$rev = $status->value['revision-record'] ?? $status->value['revision'];
 		$revid = $rev->getId();
 

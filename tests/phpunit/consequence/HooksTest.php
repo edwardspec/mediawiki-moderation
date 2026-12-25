@@ -41,7 +41,7 @@ use Wikimedia\TestingAccessWrapper;
 
 if ( !class_exists( 'ChangeTags' ) ) {
 	// MediaWiki 1.44+
-	// @phan-suppress-next-line PhanUndeclaredClassAliasOriginal, PhanUndeclaredClassReference
+	// @phan-suppress-next-line PhanRedefineClassAlias
 	class_alias( ChangeTags44::class, 'ChangeTags' );
 }
 

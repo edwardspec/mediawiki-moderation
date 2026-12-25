@@ -74,6 +74,15 @@ $cfg['exclude_analysis_directory_list'] = array_merge(
 	]
 );
 
+$cfg['exclude_file_list'] = array_merge(
+	$cfg['exclude_file_list'],
+	[
+		// These files (unrelated to Moderation) cause false positives.
+		'../../extensions/VisualEditor/.phan/stubs/MobileContext.php',
+		'../../vendor/marc-mabe/php-enum/stubs/Stringable.php'
+	]
+);
+
 # Temporarily suppressed warnings.
 
 if ( getenv( 'PHAN_CHECK_DEPRECATED' ) ) {

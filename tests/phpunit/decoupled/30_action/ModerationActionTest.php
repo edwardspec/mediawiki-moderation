@@ -1084,7 +1084,6 @@ class ModerationActionTest extends ModerationTestCase {
 		$rcQueryFields = [ 'rc_timestamp' ];
 
 		$changeTagsStore = $this->getServiceContainer()->getChangeTagsStore();
-		// @phan-suppress-next-line PhanParamTooMany
 		$rcQueryFields['ts_tags'] = $changeTagsStore->makeTagSummarySubquery(
 			'recentchanges',
 			$this->getModerator()

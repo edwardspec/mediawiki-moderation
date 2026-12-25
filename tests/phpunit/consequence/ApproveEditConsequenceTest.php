@@ -159,7 +159,6 @@ class ApproveEditConsequenceTest extends ModerationUnitTestCase {
 		$this->assertTrue( $status->isOK(),
 			"ApproveEditConsequence failed: " . $status->getMessage()->plain() );
 
-		// @phan-suppress-next-line PhanTypeArraySuspiciousNullable
 		$rev = $status->value['revision-record'] ?? $status->value['revision'];
 		$revid = $rev->getId();
 		$rec = MediaWikiServices::getInstance()->getRevisionLookup()->getRevisionById( $revid );

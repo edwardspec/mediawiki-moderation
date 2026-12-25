@@ -251,10 +251,8 @@ function wfModerationTestsuiteSetup() {
 			}, $params );
 
 			$paramsJson = FormatJson::encode( array_map( static function ( $param ) {
-				// @phan-suppress-next-line PhanUndeclaredClassInstanceof
 				if ( $param instanceof WikiPage || $param instanceof MediaWiki\Page\WikiPage ) {
 					// WikiPage can't be directly serialized, so we replace it with full page name.
-					// @phan-suppress-next-line PhanUndeclaredClassMethod
 					return $param->getTitle()->getFullText();
 				}
 
