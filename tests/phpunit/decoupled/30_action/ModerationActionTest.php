@@ -1229,19 +1229,12 @@ class ModerationActionTest extends ModerationTestCase {
 	 */
 	protected function assertLogEntry() {
 		// Check the LogEntry, if any
-		$queryInfo = DatabaseLogEntry::getSelectQueryData();
-		$queryInfo['conds']['log_type'] = 'moderation';
-		$queryInfo['options']['ORDER BY'] = 'log_id DESC';
-
 		$dbw = ModerationCompatTools::getDB( DB_PRIMARY );
-		$row = $dbw->selectRow(
-			$queryInfo['tables'],
-			$queryInfo['fields'],
-			$queryInfo['conds'],
-			__METHOD__,
-			$queryInfo['options'],
-			$queryInfo['join_conds']
-		);
+		$query = DatabaseLogEntry::newSelectQueryBuilder( $dbw );
+		$row = $query->where( [ 'log_type' => 'moderation' ] )
+			->orderBy( 'log_id DESC' )
+			->caller( __METHOD__ )
+			->fetchRow();
 
 		if ( !$this->expectLogEntry ) {
 			$this->assertFalse( $row,
