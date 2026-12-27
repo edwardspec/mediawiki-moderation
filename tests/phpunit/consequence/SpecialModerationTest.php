@@ -2,7 +2,7 @@
 
 /*
 	Extension:Moderation - MediaWiki extension.
-	Copyright (C) 2020-2025 Edward Chernenko.
+	Copyright (C) 2020-2026 Edward Chernenko.
 
 	This program is free software; you can redistribute it and/or modify
 	it under the terms of the GNU General Public License as published by
@@ -433,7 +433,7 @@ class SpecialModerationTest extends ModerationUnitTestCase {
 		$linkCache->clear();
 
 		$wrapper = TestingAccessWrapper::newFromObject( $this->getSpecial() );
-		$wrapper->preprocessResults( $this->db, $res );
+		$wrapper->preprocessResults( $this->getDb(), $res );
 
 		// Verify that pages were added into the LinkCache.
 		foreach ( $expectedPageNamesInCache as $expectedBadLink ) {

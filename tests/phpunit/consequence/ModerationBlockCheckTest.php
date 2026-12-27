@@ -2,7 +2,7 @@
 
 /*
 	Extension:Moderation - MediaWiki extension.
-	Copyright (C) 2020-2025 Edward Chernenko.
+	Copyright (C) 2020-2026 Edward Chernenko.
 
 	This program is free software; you can redistribute it and/or modify
 	it under the terms of the GNU General Public License as published by
@@ -39,12 +39,13 @@ class ModerationBlockCheckTest extends ModerationUnitTestCase {
 		$blockedUser = User::newFromName( 'Some blocked user ' . rand( 0, 100000 ), false );
 		$notBlockedUser = User::newFromName( 'Not blocked ' . rand( 0, 100000 ), false );
 
-		$this->db->insert( 'moderation_block', [
+		$dbw = $this->getDb();
+		$dbw->insert( 'moderation_block', [
 			'mb_address' => $blockedUser->getName(),
 			'mb_user' => 0,
 			'mb_by' => 123,
 			'mb_by_text' => 'Some moderator',
-			'mb_timestamp' => $this->db->timestamp()
+			'mb_timestamp' => $dbw->timestamp()
 		], __METHOD__ );
 
 		$blockCheck = new ModerationBlockCheck;
@@ -53,7 +54,7 @@ class ModerationBlockCheckTest extends ModerationUnitTestCase {
 		$this->assertFalse( $blockCheck->isModerationBlocked( $notBlockedUser ) );
 
 		// isModerationBlocked() should return false if the user has been unblocked.
-		$this->db->delete( 'moderation_block',
+		$dbw->delete( 'moderation_block',
 			[ 'mb_address' => $blockedUser->getName() ],
 			__METHOD__
 		);
