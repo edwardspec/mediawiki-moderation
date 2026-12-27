@@ -225,7 +225,15 @@ function wfModerationTestsuiteSetup() {
 		$request = RequestContext::getMain()->getRequest();
 		$sessionId = $request->getCookie( '_session' );
 		if ( $sessionId ) {
-			$manager = MediaWiki\Session\SessionManager::singleton();
+			$services = MediaWikiServices::getInstance();
+			if ( method_exists( $services, 'getSessionManager' ) ) {
+				// MediaWiki 1.44+
+				$manager = MediaWikiServices::getInstance()->getSessionManager();
+			} else {
+				// MediaWiki 1.43 only
+				$manager = MediaWiki\Session\SessionManager::singleton();
+			}
+
 			$session = $manager->getSessionById( $sessionId, true )
 				?: $manager->getEmptySession();
 			$request->setSessionId( $session->getSessionId() );
