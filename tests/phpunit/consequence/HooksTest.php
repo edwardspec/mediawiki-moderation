@@ -106,13 +106,14 @@ class HooksTest extends ModerationUnitTestCase {
 		$globalContext->setTitle( $title );
 
 		$permManager = MediaWikiServices::getInstance()->getPermissionManager();
-		$permissionErrors = $permManager->getPermissionErrors( 'upload', $user, $title );
+		$status = $permManager->getPermissionStatus( 'upload', $user, $title );
+		$errorFound = $status->hasMessage( 'moderation-revert-not-allowed' );
 
 		if ( !$isAutomoderated && $mwActionName == 'revert' ) {
-			$this->assertSame( [ [ 'moderation-revert-not-allowed' ] ], $permissionErrors,
+			$this->assertTrue( $errorFound,
 				"User who can't bypass moderation of uploads was allowed to use action=revert." );
 		} else {
-			$this->assertEmpty( $permissionErrors,
+			$this->assertFalse( $errorFound,
 				"Using action=$mwActionName wasn't allowed when it shouldn't have been restricted." );
 		}
 	}
