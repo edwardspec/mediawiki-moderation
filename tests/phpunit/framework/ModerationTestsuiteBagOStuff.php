@@ -2,7 +2,7 @@
 
 /*
 	Extension:Moderation - MediaWiki extension.
-	Copyright (C) 2020-2025 Edward Chernenko.
+	Copyright (C) 2020-2026 Edward Chernenko.
 
 	This program is free software; you can redistribute it and/or modify
 	it under the terms of the GNU General Public License as published by
@@ -22,7 +22,7 @@
 
 namespace MediaWiki\Moderation\Tests;
 
-use MediaWiki\Session\SessionManager;
+use MediaWiki\Context\RequestContext;
 use MediumSpecificBagOStuff;
 use Wikimedia\ObjectCache\HashBagOStuff;
 
@@ -92,7 +92,7 @@ class ModerationTestsuiteBagOStuff extends MediumSpecificBagOStuff {
 		// SessionManager also uses register_shutdown_function() to save all active sessions,
 		// and it's possible that SessionManager's shutdown handler would get called later.
 		// So we must call save() explicitly to place session data info self::$store immediately.
-		$session = SessionManager::getGlobalSession();
+		$session = RequestContext::getMain()->getRequest()->getSession();
 		$session->save();
 
 		file_put_contents( self::defaultFileName(), serialize( self::$store ) );

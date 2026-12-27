@@ -2,7 +2,7 @@
 
 /*
 	Extension:Moderation - MediaWiki extension.
-	Copyright (C) 2020 Edward Chernenko.
+	Copyright (C) 2020-2026 Edward Chernenko.
 
 	This program is free software; you can redistribute it and/or modify
 	it under the terms of the GNU General Public License as published by
@@ -22,7 +22,7 @@
 
 namespace MediaWiki\Moderation;
 
-use MediaWiki\Session\SessionManager;
+use MediaWiki\Context\RequestContext;
 use MWCryptRand;
 
 class RememberAnonIdConsequence implements IConsequence {
@@ -33,7 +33,7 @@ class RememberAnonIdConsequence implements IConsequence {
 	public function run() {
 		$id = MWCryptRand::generateHex( 32 );
 
-		$session = SessionManager::getGlobalSession();
+		$session = RequestContext::getMain()->getRequest()->getSession();
 		$session->set( 'anon_id', $id );
 		$session->persist();
 
