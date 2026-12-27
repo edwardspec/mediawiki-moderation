@@ -2,7 +2,7 @@
 
 /*
 	Extension:Moderation - MediaWiki extension.
-	Copyright (C) 2020 Edward Chernenko.
+	Copyright (C) 2020-2026 Edward Chernenko.
 
 	This program is free software; you can redistribute it and/or modify
 	it under the terms of the GNU General Public License as published by
@@ -25,9 +25,10 @@ namespace MediaWiki\Moderation\Tests;
 use IContextSource;
 use MediaWiki\Linker\LinkRenderer;
 use MediaWiki\Moderation\ActionLinkRenderer;
+use MediaWiki\Session\CsrfTokenSet;
+use MediaWiki\Session\Token;
 use MediaWiki\Title\Title;
 use RawMessage;
-use User;
 
 require_once __DIR__ . "/autoload.php";
 
@@ -55,15 +56,20 @@ class ActionLinkRendererTest extends ModerationUnitTestCase {
 
 		if ( $isTokenNeeded ) {
 			$expectedQueryParameters['token'] = $editToken;
-			$context->expects( $this->once() )->method( 'getUser' )
+			$context->expects( $this->once() )->method( 'getCsrfTokenSet' )
 				->willReturnCallback( function () use ( $editToken ) {
-					$user = $this->createMock( User::class );
-					$user->method( 'getEditToken' )->willReturn( $editToken );
+					$token = $this->createMock( Token::class );
+					$token->expects( $this->once() )->method( 'toString' )
+						->willReturn( $editToken );
 
-					return $user;
+					$tokenSet = $this->createMock( CsrfTokenSet::class );
+					$tokenSet->expects( $this->once() )->method( 'getToken' )
+						->willReturn( $token );
+
+					return $tokenSet;
 				} );
 		} else {
-			$context->expects( $this->never() )->method( 'getUser' );
+			$context->expects( $this->never() )->method( 'getCsrfTokenSet' );
 		}
 
 		$context->expects( $this->exactly( 2 ) )->method( 'msg' )
